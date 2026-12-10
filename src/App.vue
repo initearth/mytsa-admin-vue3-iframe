@@ -4,7 +4,7 @@ import AdminHeader from './components/AdminHeader.vue'
 import AdminSide from './components/AdminSide.vue'
 import TabFrame from './components/TabFrame.vue'
 import ThemeDrawer from './components/ThemeDrawer.vue'
-import { APP_CONFIG_URL } from './shared/app.config'
+import { getAppConfigUrl } from './shared/app.config'
 import { clearToken, getToken } from './shared/auth'
 import { clearTabSession } from './shared/tab.session'
 import { syncThemeToIframes } from './shared/theme'
@@ -44,7 +44,7 @@ async function loadJson(url, method = 'GET') {
 }
 
 async function loadAppConfig() {
-  appConfig.value = await loadJson(APP_CONFIG_URL)
+  appConfig.value = await loadJson(getAppConfigUrl())
 }
 
 async function loadMenuData() {

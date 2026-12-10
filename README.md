@@ -17,6 +17,7 @@
 - 左侧菜单支持折叠、悬停展开飞出菜单
 - 主题系统：主题色、暗黑模式、显示标签页，配置持久化到 `localStorage`
 - 主题变量由父页面注入到 iframe，并提供静态 iframe 主题样式 `public/iframe/iframe-theme.css`
+- `mytsa.config.json` 的加载路径由 `public/app.config.js` 指定，构建后仍可直接修改
 - 站点信息、Logo、菜单地址、用户接口和路由统一由 `public/api/mytsa.config.json` 配置
 - 菜单树与用户下拉菜单分别来自 `public/api/menu.data.json`、`public/api/user.json`
 - 配置 GitHub Actions，推送 `main` 自动构建并发布到 GitHub Pages
@@ -35,6 +36,7 @@
 ├── index.html                      # 后台主框架 Vue 入口
 ├── login.html                      # 登录页 Vue 入口
 ├── public/
+│   ├── app.config.js               # mytsa.config.json 加载路径配置
 │   ├── api/
 │   │   ├── mytsa.config.json       # 运行时总配置
 │   │   ├── menu.data.json          # 菜单树与默认标签页
@@ -60,6 +62,7 @@
 ```text
 dist/index.html
 dist/login.html
+dist/app.config.js
 dist/api/*.json
 dist/iframe/*.html
 dist/iframe/iframe-theme.css
@@ -89,7 +92,17 @@ npm run preview
 
 ## 运行时配置
 
-配置入口地址定义在 `src/shared/app.config.js`，默认读取 `./api/mytsa.config.json`。
+`mytsa.config.json` 的加载路径由 `public/app.config.js` 指定：
+
+```js
+window.MYTSA_CONFIG = {
+  configUrl: './api/mytsa.config.json'
+}
+```
+
+`index.html` 和 `login.html` 会在业务脚本前加载该文件，`src/shared/app.config.js` 在运行时读取 `window.MYTSA_CONFIG.configUrl`，缺省值为 `./api/mytsa.config.json`。
+
+构建后可直接修改 `dist/app.config.js` 来切换配置文件路径，无需重新打包。若需要永久改变默认路径，请同步修改 `public/app.config.js`，避免下次构建被覆盖。
 
 `public/api/mytsa.config.json` 包含：
 

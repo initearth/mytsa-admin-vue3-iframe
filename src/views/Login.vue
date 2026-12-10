@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { APP_CONFIG_URL } from '../shared/app.config'
+import { getAppConfigUrl } from '../shared/app.config'
 import { useTheme } from '../composables/useTheme'
 import { mockLogin, setToken } from '../shared/auth'
 
@@ -54,7 +54,7 @@ async function handleSubmit() {
 
 onMounted(async () => {
   try {
-    const response = await fetch(APP_CONFIG_URL)
+    const response = await fetch(getAppConfigUrl())
     if (response.ok) {
       appConfig.value = await response.json()
     }
