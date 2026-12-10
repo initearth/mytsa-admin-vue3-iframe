@@ -181,13 +181,13 @@ defineExpose({
         <i class="layui-icon layui-icon-right"></i>
       </div>
 
-      <div ref="contextRef" class="admin-tabs-control admin-tabs-down" :class="{ 'is-open': contextMenuVisible }"
+      <div ref="contextRef" class="layui-icon layui-icon-down admin-tabs-control admin-tabs-down" :class="{ 'is-open': contextMenuVisible }"
         title="标签操作" :aria-expanded="contextMenuVisible ? 'true' : 'false'" @mouseenter="openContextMenu"
         @mouseleave="scheduleContextClose" @click.stop="openContextMenu">
         <ul class="layui-nav layadmin-tabs-select">
           <li class="layui-nav-item">
-            <a href="javascript:;"><i class="layui-icon layui-icon-triangle-d"></i></a>
-            <dl class="layui-nav-child" :class="{ 'is-open': contextMenuVisible }" @mouseenter="openContextMenu"
+            <a href="javascript:;"></a>
+            <dl class="layui-nav-child layui-anim-fadein" :class="{ 'is-open': contextMenuVisible }" @mouseenter="openContextMenu"
               @mouseleave="scheduleContextClose">
               <dd><a href="javascript:;" @click.stop.prevent="runContextAction('close')">关闭当前标签页</a></dd>
               <dd><a href="javascript:;" @click.stop.prevent="runContextAction('close-others')">关闭其它标签页</a></dd>
@@ -197,9 +197,6 @@ defineExpose({
           </li>
         </ul>
       </div>
-
-      <div class="admin-tab-hit-shield" aria-hidden="true"></div>
-
       <ul v-if="tabContextVisible" class="layui-nav layadmin-tabs-select tab-context-menu"
         :style="{ left: `${tabContextPosition.x}px`, top: `${tabContextPosition.y}px` }" @contextmenu.prevent.stop>
         <li class="layui-nav-item">

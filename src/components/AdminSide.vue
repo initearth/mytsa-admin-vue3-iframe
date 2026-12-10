@@ -58,7 +58,10 @@ onBeforeUnmount(() => clearTimeout(closeTimer))
           v-for="group in menuTree"
           :key="group.id"
           class="layui-nav-item layui-nav-itemed"
-          :class="{ 'flyout-open': openGroupId === group.id }"
+          :class="{
+            'flyout-open': openGroupId === group.id,
+            'is-active': group.children && group.children.some((item) => item.id === activeTabId)
+          }"
           @mouseenter="openFlyout(group.id)"
           @mouseleave="scheduleClose"
         >

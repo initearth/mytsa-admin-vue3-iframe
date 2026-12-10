@@ -170,8 +170,15 @@ body {
   padding-right: 30px;
 }
 
-.layui-side-menu .layui-nav .layui-nav-item a:hover {
+.layui-side-menu .layui-nav .layui-nav-item a:hover,
+.layui-side-menu .layui-nav > .layui-nav-item.is-active > a {
   background: transparent;
+  color: var(--admin-primary) !important;
+}
+
+.layui-side-menu .layui-nav .layui-nav-item a:hover > .layui-icon:first-child,
+.layui-side-menu .layui-nav > .layui-nav-item.is-active > a > .layui-icon:first-child {
+  color: var(--admin-primary);
 }
 
 .layui-side-menu .layui-nav .layui-nav-bar {
@@ -200,10 +207,16 @@ body {
 
 .layui-side-menu .layui-nav-child dd:hover a {
   background: transparent !important;
+  color: var(--admin-primary) !important;
+  box-shadow: inset 2px 0 0 var(--admin-primary);
+}
+
+.layui-side-menu .layui-nav-child dd:hover a .layui-icon {
+  color: var(--admin-primary);
 }
 
 .layui-side-menu .layui-nav-child dd a {
-  transition: none;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .layui-side-menu .layui-nav-child .layui-nav-child {
@@ -305,6 +318,10 @@ body {
   background: rgba(0, 0, 0, 0.3);
 }
 
+.app-layout.is-collapsed .layui-side-menu .layui-nav > .layui-nav-item.is-active > a {
+  background: var(--admin-side-active-bg);
+}
+
 .admin-side-nav {
   border-radius: 0;
   background: transparent;
@@ -313,6 +330,11 @@ body {
 .layui-side-menu .layui-nav-child dd.layui-this a {
   background: var(--admin-side-active-bg) !important;
   color: #fff !important;
+  box-shadow: inset 2px 0 0 var(--admin-primary);
+}
+
+.layui-side-menu .layui-nav-child dd.layui-this a .layui-icon {
+  color: var(--admin-primary);
 }
 
 .header-icon {
@@ -419,7 +441,7 @@ body {
 }
 
 .admin-tab .admin-tabs-control:hover {
-  background: var(--admin-table-hover);
+  background-color: var(--admin-table-hover);
   color: var(--admin-primary);
 }
 
@@ -435,16 +457,6 @@ body {
 
 .admin-tab .admin-tabs-down {
   right: 0;
-}
-
-.admin-tab .admin-tabs-down::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 1999;
-  width: 150px;
-  height: 8px;
 }
 
 .admin-tab .admin-tab-hit-shield {
@@ -472,6 +484,7 @@ body {
 }
 
 .admin-tab .layadmin-tabs-select .layui-nav-item {
+  display: block;
   line-height: 40px;
 }
 
@@ -483,14 +496,14 @@ body {
 }
 
 .admin-tab .admin-tabs-down.is-open {
-  background: var(--admin-table-hover);
+  background-color: var(--admin-table-hover);
   color: var(--admin-primary);
 }
 
 .admin-tab .layadmin-tabs-select .layui-nav-child {
   display: none;
-  position: fixed;
-  top: 100px;
+  position: absolute;
+  top: 40px;
   left: auto;
   right: 0;
   z-index: 2000;
