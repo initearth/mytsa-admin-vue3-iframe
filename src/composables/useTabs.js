@@ -1,16 +1,21 @@
-import { computed, ref, watch } from 'vue'
-import { defaultTab } from '../shared/menu.data'
+import { computed, ref, toValue, watch } from 'vue'
 import { loadTabSession, saveTabSession } from '../shared/tab.session'
 
-export function useTabs() {
+export function useTabs(homeTabSource = null) {
+  function createHomeTab() {
+    const homeTab = toValue(homeTabSource)
+    return homeTab ? { ...homeTab, loaded: true } : null
+  }
+
   const session = loadTabSession()
+  const initialHomeTab = createHomeTab()
   const restoredTabs = Array.isArray(session.tabs) && session.tabs.length
     ? session.tabs.map((tab) => ({ ...tab, loaded: false }))
-    : [{ ...defaultTab }]
+    : (initialHomeTab ? [initialHomeTab] : [])
 
   const tabs = ref(restoredTabs)
   const hasRestoredActive = restoredTabs.some((tab) => tab.id === session.activeId)
-  const activeId = ref(hasRestoredActive ? session.activeId : restoredTabs[0].id)
+  const activeId = ref(hasRestoredActive ? session.activeId : (restoredTabs[0]?.id || ''))
 
   const activeTab = computed(() => tabs.value.find((tab) => tab.id === activeId.value) || null)
 
@@ -74,7 +79,8 @@ export function useTabs() {
   }
 
   function closeAllTabs() {
-    const home = tabs.value.find((tab) => tab.closable === false) || { ...defaultTab }
+    const home = tabs.value.find((tab) => tab.closable === false) || createHomeTab()
+    if (!home) return
     tabs.value = [{ ...home, loaded: true }]
     activeId.value = home.id
   }
@@ -92,6 +98,13 @@ export function useTabs() {
     }))
     saveTabSession(persisted, activeId.value)
   }, { deep: true })
+
+  watch(() => toValue(homeTabSource), (homeTab) => {
+    if (!homeTab || tabs.value.length) return
+    const home = { ...homeTab, loaded: true }
+    tabs.value = [home]
+    activeId.value = home.id
+  })
 
   return {
     tabs,

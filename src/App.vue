@@ -5,7 +5,6 @@ import AdminSide from './components/AdminSide.vue'
 import TabFrame from './components/TabFrame.vue'
 import ThemeDrawer from './components/ThemeDrawer.vue'
 import { clearToken, getToken } from './shared/auth'
-import { menuTree } from './shared/menu.data'
 import { clearTabSession } from './shared/tab.session'
 import { syncThemeToIframes } from './shared/theme'
 import { useTheme } from './composables/useTheme'
@@ -16,6 +15,9 @@ const collapsed = ref(false)
 const themeDrawerVisible = ref(false)
 const tabFrame = ref(null)
 const bodyRef = ref(null)
+const menuTree = ref([])
+const defaultTab = ref(null)
+const menuReady = ref(false)
 
 const { theme } = useTheme()
 const {
@@ -28,7 +30,17 @@ const {
   closeOtherTabs,
   closeRightTabs,
   closeAllTabs
-} = useTabs()
+} = useTabs(defaultTab)
+
+async function loadMenuData() {
+  const response = await fetch('./data/menu.data.json')
+  if (!response.ok) throw new Error(`加载菜单数据失败：${response.status}`)
+
+  const data = await response.json()
+  defaultTab.value = data.defaultTab || null
+  menuTree.value = Array.isArray(data.menuTree) ? data.menuTree : []
+  menuReady.value = true
+}
 
 function syncFrames() {
   const frames = tabFrame.value && tabFrame.value.getFrameEls
@@ -56,10 +68,17 @@ function handleRefresh() {
   if (tabFrame.value) tabFrame.value.refreshActive(activeId.value)
 }
 
-onMounted(() => {
+onMounted(async () => {
   if (!authed.value) {
     window.location.replace('./login.html')
     return
+  }
+
+  try {
+    await loadMenuData()
+  } catch (error) {
+    console.error('[menu] 加载菜单数据失败：', error)
+    menuReady.value = true
   }
 
   window.addEventListener('message', onThemeReady)
@@ -93,7 +112,7 @@ watch(activeTab, (tab) => {
 
 <template>
   <div
-    v-if="authed"
+    v-if="authed && menuReady"
     class="layui-layout layui-layout-admin app-layout"
     :class="{ 'is-collapsed': collapsed, 'no-tabs': !theme.showTabs }"
   >
