@@ -26,9 +26,12 @@ defineEmits(['toggle', 'refresh', 'open-theme', 'logout'])
 
     <ul class="layui-nav layui-layout-right" lay-filter="admin-header-right">
       <li class="layui-nav-item">
-        <a href="javascript:;">
+        <a href="javascript:;" class="header-user-link">
           <span class="header-user-avatar">管</span>
-          <span>管理员</span>
+          <span class="header-user-meta">
+            <span class="header-user-name">管理员</span>
+            <span class="header-user-role">超级管理员</span>
+          </span>
         </a>
         <dl class="layui-nav-child">
           <dd><a href="javascript:;" @click.prevent="$emit('open-theme')">主题设置</a></dd>

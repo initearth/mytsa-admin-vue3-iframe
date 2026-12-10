@@ -3,7 +3,6 @@
   --admin-primary-hover: #35c4b8;
   --admin-primary-active: #13a396;
   --admin-primary-soft: #e8f8f6;
-  --admin-radius: 4px;
   --admin-body-bg: #f5f7fa;
   --admin-panel-bg: #ffffff;
   --admin-header-bg: #ffffff;
@@ -16,4 +15,10 @@
   --admin-table-hover: #f5f7fa;
   --admin-input-bg: #ffffff;
   --admin-cover-bg: rgba(0, 0, 0, 0.35);
+  --admin-tab-bg: #ffffff;
+  --admin-tab-text: #5f5f5f;
+  --admin-tab-active-text: #16b8aa;
+  --admin-tab-hover-bg: #f5f7fa;
+  --admin-tab-indicator: #16b8aa;
+  --admin-tab-close-color: #909399;
 }

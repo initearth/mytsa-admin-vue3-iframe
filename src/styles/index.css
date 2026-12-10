@@ -69,7 +69,12 @@ body {
 
 .layui-layout-admin .layui-header .layui-nav .layui-nav-child {
   top: 65px;
+  min-width: 150px;
+  padding: 5px 0;
+  border: 1px solid var(--admin-border);
+  border-radius: 2px;
   background: var(--admin-panel-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
 }
 
 .layui-layout-admin .layui-header .layui-layout-right .layui-nav-child {
@@ -79,7 +84,16 @@ body {
 
 .layui-layout-admin .layui-header .layui-nav .layui-nav-child dd a,
 .layui-layout-admin .layui-header .layui-nav .layui-nav-child dd.layui-this a {
+  display: block;
+  padding: 0 20px;
+  line-height: 36px;
   color: var(--admin-text);
+}
+
+.layui-layout-admin .layui-header .layui-nav .layui-nav-child dd a:hover,
+.layui-layout-admin .layui-header .layui-nav .layui-nav-child dd.layui-this a {
+  background: var(--admin-primary-soft);
+  color: var(--admin-primary);
 }
 
 .layui-layout-admin .layui-header .layui-nav .layui-nav-more {
@@ -136,7 +150,7 @@ body {
   background: var(--admin-side-bg);
   color: #fff;
   box-shadow: 1px 0 2px 0 rgba(0, 0, 0, 0.05);
-  transition: all 0.3s;
+  transition: width 0.3s;
 }
 
 .layui-side-menu .layui-side-scroll {
@@ -186,6 +200,10 @@ body {
 
 .layui-side-menu .layui-nav-child dd:hover a {
   background: transparent !important;
+}
+
+.layui-side-menu .layui-nav-child dd a {
+  transition: none;
 }
 
 .layui-side-menu .layui-nav-child .layui-nav-child {
@@ -315,6 +333,34 @@ body {
   vertical-align: middle;
 }
 
+.layui-layout-admin .layui-header .layui-nav .header-user-link {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  line-height: 1.2;
+}
+
+.header-user-meta {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+}
+
+.header-user-name {
+  font-size: 14px;
+}
+
+.header-user-role {
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.layui-layout-admin .layui-header .layui-nav .header-user-link .layui-nav-more {
+  top: 50%;
+  margin-top: 0;
+  transform: translateY(-50%);
+}
+
 .admin-cover {
   position: absolute;
   inset: 100px 0 0 220px;
@@ -347,7 +393,7 @@ body {
   margin: 0;
   padding: 0 80px 0 40px;
   overflow: visible;
-  background: var(--admin-panel-bg);
+  background: var(--admin-tab-bg);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
   box-sizing: border-box;
   transition: left 0.3s;
@@ -452,6 +498,26 @@ body {
   display: block;
 }
 
+.admin-tab .tab-context-menu.layui-nav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2001;
+  width: 150px;
+  height: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.admin-tab .tab-context-menu .layui-nav-child {
+  display: block;
+  position: static;
+  top: auto;
+  right: auto;
+  left: 0;
+  width: 150px;
+}
+
 .admin-tab .layadmin-tabs-select .layui-nav-child dd a {
   display: block;
   padding: 0 20px;
@@ -474,10 +540,14 @@ body {
   line-height: 40px;
   border: none;
   background: transparent;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   white-space: nowrap;
   scrollbar-width: none;
+  box-sizing: border-box;
+}
+
+.admin-tab .layui-tab-title::after {
+  border-bottom-color: var(--admin-border);
 }
 
 .admin-tab .layui-tab-title::-webkit-scrollbar {
@@ -489,25 +559,29 @@ body {
   min-width: 0;
   max-width: 160px;
   line-height: 40px;
-  padding: 0 40px 0 15px;
+  padding: 0 30px 0 15px;
   border-right: 1px solid var(--admin-border);
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
   vertical-align: top;
-  color: var(--admin-text);
+  color: var(--admin-tab-text);
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .admin-tab .layui-tab-title li:first-child {
   padding-right: 15px;
 }
 
-.admin-tab .layui-tab-title li.layui-this,
 .admin-tab .layui-tab-title li:hover {
-  color: var(--admin-primary);
+  background: var(--admin-tab-hover-bg);
+  color: var(--admin-tab-active-text);
 }
 
 .admin-tab .layui-tab-title li.layui-this {
+  background: var(--admin-tab-bg);
+  color: var(--admin-tab-active-text);
   border-left: 1px solid var(--admin-border);
   box-sizing: border-box;
 }
@@ -520,8 +594,8 @@ body {
   width: 0;
   height: 2px;
   border-radius: 0;
-  background-color: var(--admin-primary);
-  transition: all 0.3s;
+  background-color: var(--admin-tab-indicator);
+  transition: width 0.3s;
 }
 
 .admin-tab .layui-tab-title li:hover:after {
@@ -532,7 +606,7 @@ body {
   width: 100%;
   border: none;
   height: 2px;
-  background-color: var(--admin-primary);
+  background-color: var(--admin-tab-indicator);
 }
 
 .admin-tab .layui-tab-title li .layui-tab-close {
@@ -545,7 +619,8 @@ body {
   line-height: 16px;
   border-radius: 50%;
   font-size: 12px;
-  opacity: 0.65;
+  color: var(--admin-tab-close-color);
+  opacity: 0.8;
 }
 
 .admin-tab .layui-tab-title li:first-child .layui-tab-close {
@@ -553,7 +628,7 @@ body {
 }
 
 .admin-tab .layui-tab-title li .layui-tab-close:hover {
-  background: var(--admin-primary);
+  background: var(--admin-tab-indicator);
   color: #fff;
   opacity: 1;
 }

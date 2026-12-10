@@ -26,7 +26,6 @@ function pickColor(item) {
 
 function setDarkMode(checked) {
   props.theme.mode = checked ? 'dark' : 'light'
-  props.theme.header = checked ? 'dark' : 'light'
   nextTick(renderForm)
 }
 
@@ -79,17 +78,6 @@ onMounted(() => {
           />
         </div>
         <div class="theme-row">
-          <span class="theme-row-label">紧凑标签</span>
-          <input
-            type="checkbox"
-            name="compact"
-            lay-skin="switch"
-            lay-text="开|关"
-            :checked="theme.compact"
-            @change="theme.compact = $event.target.checked"
-          />
-        </div>
-        <div class="theme-row">
           <span class="theme-row-label">显示标签页</span>
           <input
             type="checkbox"
@@ -99,33 +87,6 @@ onMounted(() => {
             :checked="theme.showTabs"
             @change="theme.showTabs = $event.target.checked"
           />
-        </div>
-      </div>
-
-      <div class="theme-section">
-        <h4>布局风格</h4>
-        <div class="theme-row">
-          <span class="theme-row-label">侧栏风格</span>
-          <select v-model="theme.sidebar">
-            <option value="dark">深色</option>
-            <option value="light">浅色</option>
-          </select>
-        </div>
-        <div class="theme-row">
-          <span class="theme-row-label">顶栏风格</span>
-          <select v-model="theme.header">
-            <option value="light">浅色</option>
-            <option value="dark">深色</option>
-          </select>
-        </div>
-        <div class="theme-row">
-          <span class="theme-row-label">圆角</span>
-          <select v-model.number="theme.radius">
-            <option :value="0">0</option>
-            <option :value="4">4px</option>
-            <option :value="8">8px</option>
-            <option :value="12">12px</option>
-          </select>
         </div>
       </div>
 

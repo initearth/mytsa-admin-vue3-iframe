@@ -13,10 +13,6 @@ export const DEFAULT_THEME = {
   mode: 'light',
   primary: '#16b8aa',
   primaryName: 'green',
-  sidebar: 'dark',
-  header: 'light',
-  radius: 4,
-  compact: false,
   showTabs: true
 }
 
@@ -60,29 +56,30 @@ export function buildThemeVars(theme = {}) {
   const merged = { ...DEFAULT_THEME, ...theme }
   const primary = normalizeColor(merged.primary)
   const isDark = merged.mode === 'dark'
-  const sideIsDark = merged.sidebar === 'dark'
-  const headerIsDark = merged.header === 'dark'
 
   return {
     '--admin-primary': primary,
     '--admin-primary-hover': lighten(primary, 0.12),
     '--admin-primary-active': darken(primary, 0.12),
     '--admin-primary-soft': mix(primary, '#ffffff', isDark ? 0.82 : 0.88),
-    '--admin-radius': `${Number(merged.radius) || 0}px`,
     '--admin-body-bg': isDark ? '#141519' : '#f5f7fa',
     '--admin-panel-bg': isDark ? '#1d1f24' : '#ffffff',
-    '--admin-header-bg': headerIsDark ? '#1f2329' : '#ffffff',
-    '--admin-side-bg': sideIsDark ? '#1f2329' : '#ffffff',
+    '--admin-header-bg': isDark ? '#1f2329' : '#ffffff',
+    '--admin-side-bg': '#1f2329',
     '--admin-text': isDark ? '#e5e7eb' : '#303133',
     '--admin-muted': isDark ? '#9ca3af' : '#909399',
     '--admin-border': isDark ? '#33363d' : '#e5e7eb',
-    '--admin-side-text': sideIsDark ? '#e5e7eb' : '#303133',
-    '--admin-side-active-bg': sideIsDark
-      ? mix(primary, '#1f2329', 0.72)
-      : mix(primary, '#ffffff', 0.88),
+    '--admin-side-text': '#e5e7eb',
+    '--admin-side-active-bg': mix(primary, '#1f2329', 0.72),
     '--admin-table-hover': isDark ? '#262a31' : '#f5f7fa',
     '--admin-input-bg': isDark ? '#252830' : '#ffffff',
-    '--admin-cover-bg': isDark ? 'rgba(0, 0, 0, 0.55)' : 'rgba(0, 0, 0, 0.35)'
+    '--admin-cover-bg': isDark ? 'rgba(0, 0, 0, 0.55)' : 'rgba(0, 0, 0, 0.35)',
+    '--admin-tab-bg': isDark ? '#1d1f24' : '#ffffff',
+    '--admin-tab-text': isDark ? '#c0c4cc' : '#5f5f5f',
+    '--admin-tab-active-text': primary,
+    '--admin-tab-hover-bg': isDark ? '#262a31' : '#f5f7fa',
+    '--admin-tab-indicator': primary,
+    '--admin-tab-close-color': isDark ? '#9ca3af' : '#909399'
   }
 }
 
@@ -95,7 +92,6 @@ export function applyThemeToDocument(doc, theme) {
 
   root.dataset.theme = merged.mode === 'dark' ? 'dark' : 'light'
   root.dataset.adminTheme = '1'
-  root.dataset.compact = merged.compact ? '1' : '0'
   root.classList.toggle('dark', merged.mode === 'dark')
   root.classList.toggle('light', merged.mode !== 'dark')
 

@@ -31,6 +31,9 @@ const frameEls = ref({})
 const titleRef = ref(null)
 const contextMenuVisible = ref(false)
 const contextRef = ref(null)
+const tabContextVisible = ref(false)
+const tabContextTabId = ref('')
+const tabContextPosition = ref({ x: 0, y: 0 })
 let contextCloseTimer = null
 
 function cancelContextClose() {
@@ -63,27 +66,52 @@ function scheduleContextClose(event) {
   }, 200)
 }
 
-function onDocumentClick() {
-  closeContextMenu()
+function closeTabContextMenu() {
+  tabContextVisible.value = false
 }
 
-function runContextAction(action) {
-  const currentId = props.activeId
+function openTabContextMenu(event, id) {
+  closeContextMenu()
+  tabContextTabId.value = id
 
-  if (action === 'close') emit('close', currentId)
-  if (action === 'close-others') emit('close-others', currentId)
-  if (action === 'close-right') emit('close-right', currentId)
+  const menuWidth = 150
+  const menuHeight = 160
+  tabContextPosition.value = {
+    x: Math.max(0, Math.min(event.clientX, window.innerWidth - menuWidth)),
+    y: Math.max(0, Math.min(event.clientY, window.innerHeight - menuHeight))
+  }
+  tabContextVisible.value = true
+}
+
+function onDocumentClick() {
+  closeContextMenu()
+  closeTabContextMenu()
+}
+
+function onDocumentKeydown(event) {
+  if (event.key !== 'Escape') return
+  closeContextMenu()
+  closeTabContextMenu()
+}
+
+function runContextAction(action, id = props.activeId) {
+  if (action === 'close') emit('close', id)
+  if (action === 'close-others') emit('close-others', id)
+  if (action === 'close-right') emit('close-right', id)
   if (action === 'close-all') emit('close-all')
 
   closeContextMenu()
+  closeTabContextMenu()
 }
 
 onMounted(() => {
   document.addEventListener('click', onDocumentClick)
+  document.addEventListener('keydown', onDocumentKeydown)
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', onDocumentClick)
+  document.removeEventListener('keydown', onDocumentKeydown)
   cancelContextClose()
 })
 
@@ -144,6 +172,7 @@ defineExpose({
           :key="tab.id"
           :class="{ 'layui-this': tab.id === activeId }"
           @click="emit('activate', tab.id)"
+          @contextmenu.prevent="openTabContextMenu($event, tab.id)"
         >
           {{ tab.title }}
           <i
@@ -187,6 +216,30 @@ defineExpose({
           </li>
         </ul>
       </div>
+
+      <ul
+        v-if="tabContextVisible"
+        class="layui-nav layadmin-tabs-select tab-context-menu"
+        :style="{ left: `${tabContextPosition.x}px`, top: `${tabContextPosition.y}px` }"
+        @contextmenu.prevent.stop
+      >
+        <li class="layui-nav-item">
+          <dl class="layui-nav-child is-open">
+            <dd>
+              <a href="javascript:;" @click.stop.prevent="runContextAction('close', tabContextTabId)">关闭当前标签页</a>
+            </dd>
+            <dd>
+              <a href="javascript:;" @click.stop.prevent="runContextAction('close-others', tabContextTabId)">关闭其它标签页</a>
+            </dd>
+            <dd>
+              <a href="javascript:;" @click.stop.prevent="runContextAction('close-right', tabContextTabId)">关闭右侧标签页</a>
+            </dd>
+            <dd>
+              <a href="javascript:;" @click.stop.prevent="runContextAction('close-all', tabContextTabId)">关闭全部标签页</a>
+            </dd>
+          </dl>
+        </li>
+      </ul>
     </template>
 
     <Teleport v-if="teleportTarget" :to="teleportTarget">
