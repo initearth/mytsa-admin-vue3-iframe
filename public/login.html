@@ -41,8 +41,10 @@
             '--admin-primary': primary,
             '--admin-primary-hover': mix(primary, '#ffffff', 0.12),
             '--admin-primary-active': mix(primary, '#000000', 0.12),
+            '--admin-primary-soft': mix(primary, '#ffffff', dark ? 0.82 : 0.88),
             '--admin-body-bg': dark ? '#0f1115' : '#eef2f7',
             '--admin-panel-bg': dark ? '#1b1e24' : '#ffffff',
+            '--admin-input-bg': dark ? '#252830' : '#ffffff',
             '--admin-text': dark ? '#e5e7eb' : '#303133',
             '--admin-muted': dark ? '#9ca3af' : '#8a94a6',
             '--admin-border': dark ? '#343943' : '#e5e7eb'
@@ -66,6 +68,8 @@
         root.dataset.theme = theme.mode
         root.dataset.adminTheme = '1'
         var vars = varsOf(theme)
+        var themeColor = document.querySelector('meta[name="theme-color"]')
+        if (themeColor) themeColor.setAttribute('content', vars['--admin-primary'])
         Object.keys(vars).forEach(function (key) {
           root.style.setProperty(key, vars[key])
         })
@@ -77,8 +81,10 @@
         --admin-primary: #16b8aa;
         --admin-primary-hover: #35c4b8;
         --admin-primary-active: #13a396;
+        --admin-primary-soft: #e8f8f6;
         --admin-body-bg: #eef2f7;
         --admin-panel-bg: #ffffff;
+        --admin-input-bg: #ffffff;
         --admin-text: #303133;
         --admin-muted: #8a94a6;
         --admin-border: #e5e7eb;
@@ -226,6 +232,7 @@
       .layui-input-wrap .layui-input {
         height: 46px;
         line-height: 46px;
+        padding-left: 48px;
         border-radius: 10px;
         background: transparent;
         color: var(--admin-text);
@@ -235,6 +242,16 @@
         border: 1px solid var(--admin-border);
         border-radius: 10px;
         background: transparent;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .layui-input-wrap:focus-within {
+        border-color: var(--admin-primary);
+        box-shadow: 0 0 0 3px var(--admin-primary-soft);
+      }
+
+      .layui-input-wrap .layui-input-prefix + .layui-input {
+        padding-left: 48px;
       }
 
       .layui-input-wrap .layui-input-prefix {
@@ -264,10 +281,80 @@
       }
 
       .login-tip {
+        display: block;
+        width: 100%;
         margin-top: 20px;
+        padding: 0;
+        border: 0;
+        background: none;
         text-align: center;
         color: var(--admin-muted);
         font-size: 12px;
+        cursor: pointer;
+      }
+
+      .login-tip:hover {
+        color: var(--admin-primary);
+      }
+
+      html[data-theme='dark'] .layui-form-checkbox {
+        background-color: var(--admin-panel-bg);
+        color: var(--admin-text);
+      }
+
+      html[data-theme='dark'] .layui-form-checkbox[lay-skin='primary'] {
+        background-color: transparent;
+        border-color: transparent !important;
+      }
+
+      html[data-theme='dark'] .layui-form-checkbox[lay-skin='primary'] > i {
+        background-color: var(--admin-input-bg);
+        border-color: var(--admin-border);
+      }
+
+      html[data-theme='dark'] .layui-form-checked[lay-skin='primary'] > i {
+        background-color: var(--admin-primary);
+        border-color: var(--admin-primary) !important;
+        color: #fff;
+      }
+
+      html[data-theme='dark'] .layui-layer-msg,
+      html[data-theme='dark'] .layui-layer-hui {
+        border-color: var(--admin-border);
+        background-color: var(--admin-panel-bg);
+        color: var(--admin-text);
+      }
+
+      html[data-theme='dark'] .layui-layer-title {
+        border-bottom-color: var(--admin-border);
+        background-color: var(--admin-panel-bg);
+        color: var(--admin-text);
+      }
+
+      html[data-theme='dark'] .layui-layer-dialog .layui-layer-content {
+        color: var(--admin-text);
+      }
+
+      html[data-theme='dark'] .layui-layer-btn a {
+        border-color: var(--admin-border);
+        background-color: var(--admin-panel-bg);
+        color: var(--admin-text);
+      }
+
+      html[data-theme='dark'] .layui-layer-btn .layui-layer-btn0 {
+        border-color: var(--admin-primary);
+        background-color: var(--admin-primary);
+        color: #fff;
+      }
+
+      @media (max-width: 900px) {
+        .login-intro {
+          display: none !important;
+        }
+
+        .login-panel {
+          width: 100% !important;
+        }
       }
 
       @media (max-width: 992px) {
@@ -332,6 +419,7 @@
                     name="username"
                     required
                     lay-verify="required"
+                    aria-label="账号"
                     placeholder="请输入账号"
                     autocomplete="username"
                     class="layui-input"
@@ -350,6 +438,7 @@
                     required
                     lay-verify="required"
                     lay-affix="eye"
+                    aria-label="密码"
                     placeholder="请输入密码"
                     autocomplete="current-password"
                     class="layui-input"
@@ -368,7 +457,7 @@
               </button>
             </form>
 
-            <div class="login-tip">演示账号：admin / 123456</div>
+            <button type="button" class="login-tip" id="fill-demo">演示账号：admin / 123456（点击填充）</button>
           </div>
         </div>
       </div>
@@ -382,6 +471,11 @@
 
         form.render()
 
+        document.getElementById('fill-demo').onclick = function () {
+          form.val('login-form', { username: 'admin', password: '123456' })
+          form.render()
+        }
+
         form.on('submit(login-submit)', function (data) {
           var alertBox = document.getElementById('login-alert')
           alertBox.textContent = ''
@@ -391,6 +485,11 @@
             layer.msg('账号或密码错误', { icon: 2 })
             return false
           }
+
+          var submitBtn = document.querySelector('.login-submit')
+          submitBtn.disabled = true
+          submitBtn.classList.add('layui-btn-disabled')
+          submitBtn.textContent = '登录中...'
 
           localStorage.setItem('mytsa-token', 'mock-token-' + Date.now())
           layer.msg('登录成功', { icon: 1, time: 600 }, function () {
