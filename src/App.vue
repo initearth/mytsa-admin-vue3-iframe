@@ -52,13 +52,22 @@ async function loadMenuData() {
 
 async function loadUserInfo() {
   const userConfig = appConfig.value.user || {}
-  userInfo.value = userConfig.fallback || {}
+  const avatarImage = httpRuntime.getAssetUrl('avatar')
+
+  userInfo.value = {
+    ...(userConfig.fallback || {}),
+    ...(avatarImage ? { avatarImage } : {})
+  }
 
   if (!userConfig.api) return
 
   try {
     const data = await loadJson(userConfig.api, userConfig.method || 'GET')
-    userInfo.value = data && typeof data === 'object' && data.data ? data.data : data
+    const resolved = data && typeof data === 'object' && data.data ? data.data : data
+    userInfo.value = {
+      ...(resolved || {}),
+      ...(avatarImage ? { avatarImage } : {})
+    }
   } catch (error) {
     console.warn('[user] 加载用户信息失败：', error)
   }

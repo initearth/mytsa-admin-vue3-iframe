@@ -5,19 +5,15 @@
   },
   "logo": {
     "title": "MyTSA Admin",
-    "icon": "layui-icon layui-icon-console",
-    "image": ""
+    "icon": ""
   },
   "menu": {
-    "data": "./api/menu.data.json",
     "method": "GET"
   },
   "user": {
-    "api": "./api/user.json",
     "method": "GET",
     "fallback": {
       "avatar": "管",
-      "avatarImage": "",
       "name": "管理员",
       "role": "超级管理员",
       "menus": [
@@ -25,10 +21,6 @@
         { "title": "退出登录", "action": "logout" }
       ]
     }
-  },
-  "routes": {
-    "login": "./login.html",
-    "index": "./index.html"
   },
   "api": {
     "baseURL": "",
@@ -61,7 +53,6 @@
   },
   "iframeAuth": {
     "enabled": true,
-    "forbiddenUrl": "./iframe/403.html",
     "redirectParam": "redirect",
     "hiddenClass": "auth-pending"
   }

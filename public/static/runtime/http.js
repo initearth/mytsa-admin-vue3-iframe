@@ -53,6 +53,55 @@
     return (state.config && state.config.api) || {}
   }
 
+  function getStaticConfig() {
+    return global.MYTSA_CONFIG || {}
+  }
+
+  function getAssetUrl(key) {
+    var assets = getStaticConfig().assets || {}
+    return assets[key] ? resolveAppUrl(assets[key]) : ''
+  }
+
+  function getRouteUrl(key) {
+    var routes = getStaticConfig().routes || {}
+    return routes[key] ? resolveAppUrl(routes[key]) : ''
+  }
+
+  function applyStaticOverrides(config) {
+    var runtime = getStaticConfig()
+    var routes = runtime.routes || {}
+    var assets = runtime.assets || {}
+
+    Object.keys(routes).forEach(function (key) {
+      if (!routes[key]) return
+      config.routes = config.routes || {}
+      config.routes[key] = resolveAppUrl(routes[key])
+    })
+
+    if (assets.menu) {
+      config.menu = config.menu || {}
+      config.menu.data = resolveAppUrl(assets.menu)
+    }
+
+    if (assets.user) {
+      config.user = config.user || {}
+      config.user.api = resolveAppUrl(assets.user)
+    }
+
+    if (assets.logo && config.logo) {
+      config.logo.image = resolveAppUrl(assets.logo)
+    }
+
+    if (assets.avatar && config.user) {
+      config.user.avatarImage = resolveAppUrl(assets.avatar)
+      if (config.user.fallback) config.user.fallback.avatarImage = config.user.avatarImage
+    }
+
+    if (assets.forbidden && config.iframeAuth) {
+      config.iframeAuth.forbiddenUrl = resolveAppUrl(assets.forbidden)
+    }
+  }
+
   function init() {
     if (state.config) return Promise.resolve(state.config)
     if (state.configPromise) return state.configPromise
@@ -64,6 +113,7 @@
       })
       .then(function (config) {
         state.config = config || {}
+        applyStaticOverrides(state.config)
         state.configPromise = null
         return state.config
       })
@@ -484,6 +534,9 @@
     init: init,
     ensureInit: ensureInit,
     getConfig: getConfig,
+    getStaticConfig: getStaticConfig,
+    getAssetUrl: getAssetUrl,
+    getRouteUrl: getRouteUrl,
     resolveAppUrl: resolveAppUrl,
     createInstance: createInstance,
     request: request,

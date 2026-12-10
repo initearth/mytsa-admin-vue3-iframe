@@ -16,7 +16,7 @@
 - 多标签页，支持关闭、关闭其它、关闭右侧、关闭全部及右键菜单
 - 左侧菜单支持折叠、悬停展开飞出菜单
 - 主题系统：主题色、暗黑模式、显示标签页，配置持久化到 `localStorage`
-- 主题变量由父页面注入到 iframe，并提供静态 iframe 主题样式 `public/iframe/iframe-theme.css`
+- 主题变量由父页面注入到 iframe，并提供静态 iframe 主题样式 `public/static/iframe/css/iframe-theme.css`
 - `mytsa.config.json` 的加载路径由 `public/app.config.js` 指定，构建后仍可直接修改
 - 站点信息、Logo、菜单地址、用户接口和路由统一由 `public/api/mytsa.config.json` 配置
 - 菜单树与用户下拉菜单分别来自 `public/api/menu.data.json`、`public/api/user.json`
@@ -46,14 +46,16 @@
 │   │   ├── menu.data.json          # 菜单树与默认标签页
 │   │   └── user.json               # 用户信息、下拉菜单与权限
 │   ├── static/
+│   │   ├── iframe/
+│   │   │   └── css/
+│   │   │       └── iframe-theme.css # 合并后的 iframe 静态主题样式
 │   │   └── runtime/
 │   │       ├── http.js             # axios 运行时封装
 │   │       └── auth-guard.js       # iframe 页面鉴权守卫
 │   └── iframe/
 │       ├── layui.html              # 完整 layui 示例页
 │       ├── home.html               # 空白 iframe 示例页
-│       ├── 403.html                # 无权限页面
-│       └── iframe-theme.css        # 合并后的 iframe 静态主题样式
+│       └── 403.html                # 无权限页面
 ├── src/
 │   ├── components/                 # 顶栏、侧栏、标签页、主题抽屉
 │   ├── composables/                # 主题与标签页状态
@@ -76,9 +78,9 @@ dist/login.html
 dist/app.config.js
 dist/api/*.json
 dist/iframe/*.html
-dist/iframe/iframe-theme.css
 dist/static/layui/...
 dist/static/axios/...
+dist/static/iframe/css/...
 dist/static/runtime/...
 dist/assets/...
 ```
@@ -105,29 +107,44 @@ npm run preview
 
 ## 运行时配置
 
-`mytsa.config.json` 的加载路径由 `public/app.config.js` 指定：
+`public/app.config.js` 是构建后仍可编辑的静态配置入口，集中管理配置地址、应用根路径、页面路由和静态资源路径：
 
 ```js
 window.MYTSA_CONFIG = {
   configUrl: './api/mytsa.config.json',
-  rootUrl: 'http://localhost:5173/'
+  rootUrl: 'http://localhost:5173/',
+  routes: {
+    login: './login.html',
+    index: './index.html'
+  },
+  assets: {
+    menu: './api/menu.data.json',
+    user: './api/user.json',
+    logo: './static/images/logo.webp',
+    avatar: './static/images/avatar.svg',
+    forbidden: './iframe/403.html',
+    iframeTheme: './static/iframe/css/iframe-theme.css',
+    layuiCss: './static/layui/css/layui.css',
+    layuiJs: './static/layui/layui.js',
+    axios: './static/axios/axios.min.js',
+    http: './static/runtime/http.js',
+    authGuard: './static/runtime/auth-guard.js'
+  }
 }
 ```
 
-`rootUrl` 由脚本自身路径自动计算，用于 iframe 页面正确解析应用根路径下的地址。`index.html`、`login.html` 和 iframe 页面都会在业务脚本前加载该文件。
+`rootUrl` 由脚本自身路径自动计算，用于 iframe 页面正确解析应用根路径下的地址。`public/static/runtime/http.js` 加载 `mytsa.config.json` 后，会自动把这些 `routes` / `assets` 覆盖到运行时配置中，因此 Logo、头像、菜单/用户数据地址、403 页面等静态路径都在这里维护。
 
-构建后可直接修改 `dist/app.config.js` 来切换配置文件路径，无需重新打包。若需要永久改变默认路径，请同步修改 `public/app.config.js`，避免下次构建被覆盖。
+构建后可直接修改 `dist/app.config.js` 来调整这些静态路径，无需重新打包。若需要永久改变默认值，请同步修改 `public/app.config.js`。
 
-`public/api/mytsa.config.json` 包含：
+`public/api/mytsa.config.json` 只保留动态配置：
 
 - `site.title`：浏览器标题前缀
-- `logo`：侧栏 Logo 标题、图标或图片
-- `menu.data` / `menu.method`：菜单数据地址与请求方法
-- `user.api` / `user.method`：用户信息地址与请求方法
-- `user.fallback`：用户接口失败时的默认用户信息和下拉菜单
-- `routes.login` / `routes.index`：退出登录与登录成功后的跳转地址
-- `api`：请求基础配置、认证模式、Token 配置、登录/用户信息/退出接口
-- `iframeAuth`：iframe 鉴权开关、403 页面、登录回跳参数名和隐藏样式类
+- `logo.title` / `logo.icon`：侧栏 Logo 文案与图标；图片路径来自 `app.config.js`
+- `menu.method`：菜单数据请求方法；数据地址来自 `app.config.js`
+- `user.method` / `user.fallback`：用户请求方法与默认用户信息
+- `api`：请求基础配置、认证模式、Token 配置和后端接口
+- `iframeAuth.enabled` / `redirectParam` / `hiddenClass`：iframe 鉴权开关与行为；403 路径来自 `app.config.js`
 
 用户下拉菜单由 `user.menus` 驱动，支持的操作包括：
 
@@ -183,7 +200,7 @@ await http.download(url, params, { filename, onProgress })
 - iframe 就绪后可通过 `mytsa-theme-ready` 通知父页面同步
 - iframe 页面也可以实现 `window.__adminApplyTheme` 来自定义主题变量应用逻辑
 
-静态 iframe 页面可以直接引用 `public/iframe/iframe-theme.css`。该文件由 `src/styles/variables.css` 和 `src/styles/theme.css` 合并而成，并补充了 iframe 页的基础样式。修改这两个源样式文件后，需要同步重新生成 `public/iframe/iframe-theme.css`。
+静态 iframe 页面可以直接引用 `public/static/iframe/css/iframe-theme.css`。该文件由 `src/styles/variables.css` 和 `src/styles/theme.css` 合并而成，并补充了 iframe 页的基础样式。修改这两个源样式文件后，需要同步重新生成 `public/static/iframe/css/iframe-theme.css`。
 
 ## 部署
 
