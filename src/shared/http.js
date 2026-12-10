@@ -3,7 +3,7 @@ import axios from 'axios'
 const runtime = window.MYTSA_HTTP
 
 if (!runtime || typeof runtime.createInstance !== 'function') {
-  throw new Error('[http] 运行时 MYTSA_HTTP 未加载，请检查页面中的 runtime/http.js 引用')
+  throw new Error('[http] 运行时 MYTSA_HTTP 未加载，请检查页面中的 static/runtime/http.js 引用')
 }
 
 const instance = runtime.createInstance(axios)

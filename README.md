@@ -45,9 +45,10 @@
 │   │   ├── mytsa.config.json       # 运行时总配置
 │   │   ├── menu.data.json          # 菜单树与默认标签页
 │   │   └── user.json               # 用户信息、下拉菜单与权限
-│   ├── runtime/
-│   │   ├── http.js                 # axios 运行时封装
-│   │   └── auth-guard.js           # iframe 页面鉴权守卫
+│   ├── static/
+│   │   └── runtime/
+│   │       ├── http.js             # axios 运行时封装
+│   │       └── auth-guard.js       # iframe 页面鉴权守卫
 │   └── iframe/
 │       ├── layui.html              # 完整 layui 示例页
 │       ├── home.html               # 空白 iframe 示例页
@@ -74,12 +75,11 @@ dist/index.html
 dist/login.html
 dist/app.config.js
 dist/api/*.json
-dist/runtime/http.js
-dist/runtime/auth-guard.js
 dist/iframe/*.html
 dist/iframe/iframe-theme.css
 dist/static/layui/...
 dist/static/axios/...
+dist/static/runtime/...
 dist/assets/...
 ```
 
@@ -140,9 +140,9 @@ window.MYTSA_CONFIG = {
 
 项目使用 axios 作为统一请求层：
 
-- `public/runtime/http.js` 暴露全局 `window.MYTSA_HTTP`，负责读取配置、创建 axios 实例、注册拦截器、Token 管理和鉴权判断
+- `public/static/runtime/http.js` 暴露全局 `window.MYTSA_HTTP`，负责读取配置、创建 axios 实例、注册拦截器、Token 管理和鉴权判断
 - Vue 端通过 `src/shared/http.js` 引入 npm axios，并调用 `MYTSA_HTTP.createInstance(axios)` 生成项目请求模块
-- iframe 页面通过 `../static/axios/axios.min.js` 引入同版本 UMD axios，再加载 `runtime/http.js`
+- iframe 页面通过 `../static/axios/axios.min.js` 引入同版本 UMD axios，再加载 `static/runtime/http.js`
 - 两端共享 `mytsa.config.json` 中的 `api` 配置，避免接口地址和认证方式分散
 
 常用能力：
@@ -161,7 +161,7 @@ await http.download(url, params, { filename, onProgress })
 
 ### iframe 鉴权
 
-`public/runtime/auth-guard.js` 会在 iframe 页面启动时：
+`public/static/runtime/auth-guard.js` 会在 iframe 页面启动时：
 
 1. 初始化 HTTP 组件并读取配置
 2. 检查登录态，未登录则跳转登录页并带上 `redirect`
