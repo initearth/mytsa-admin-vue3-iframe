@@ -3,6 +3,12 @@
   "avatarImage": "",
   "name": "管理员",
   "role": "超级管理员",
+  "permissions": [
+    "workspace:home:view",
+    "workspace:table:view",
+    "components:theme:view",
+    "components:demo:view"
+  ],
   "menus": [
     {
       "title": "主题设置",

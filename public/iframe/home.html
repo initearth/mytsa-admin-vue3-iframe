@@ -6,8 +6,12 @@
     <title>Quick Start - Layui</title>
     <link rel="stylesheet" href="../static/layui/css/layui.css" />
     <link rel="stylesheet" href="./iframe-theme.css" />
+    <script src="../app.config.js"></script>
+    <script src="../static/axios/axios.min.js"></script>
+    <script src="../runtime/http.js"></script>
+    <script src="../runtime/auth-guard.js"></script>
   </head>
-  <body class="iframe-container">
+  <body class="iframe-container auth-pending" data-permission="components:demo:view">
     <!-- HTML Content -->
     <script src="../static/layui/layui.js"></script>
     <script>

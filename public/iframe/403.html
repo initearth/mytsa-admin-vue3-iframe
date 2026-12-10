@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>403 - MyTSA Admin</title>
+    <link rel="stylesheet" href="../static/layui/css/layui.css" />
+    <link rel="stylesheet" href="./iframe-theme.css" />
+    <style>
+      .forbidden-box {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .forbidden-icon {
+        font-size: 56px;
+        color: var(--admin-muted);
+      }
+
+      .forbidden-title {
+        margin-top: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--admin-text);
+      }
+
+      .forbidden-desc {
+        margin-top: 8px;
+        color: var(--admin-muted);
+      }
+    </style>
+  </head>
+  <body class="iframe-container">
+    <div class="forbidden-box">
+      <div>
+        <i class="layui-icon layui-icon-close forbidden-icon"></i>
+        <div class="forbidden-title">403 无权限</div>
+        <div class="forbidden-desc">当前账号没有访问该页面的权限。</div>
+      </div>
+    </div>
+  </body>
+</html>

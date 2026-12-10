@@ -4,7 +4,7 @@ import AdminHeader from './components/AdminHeader.vue'
 import AdminSide from './components/AdminSide.vue'
 import TabFrame from './components/TabFrame.vue'
 import ThemeDrawer from './components/ThemeDrawer.vue'
-import { getAppConfigUrl } from './shared/app.config'
+import http, { httpRuntime } from './shared/http'
 import { clearToken, getToken } from './shared/auth'
 import { clearTabSession } from './shared/tab.session'
 import { syncThemeToIframes } from './shared/theme'
@@ -38,18 +38,12 @@ const {
 } = useTabs(defaultTab)
 
 async function loadJson(url, method = 'GET') {
-  const response = await fetch(url, { method })
-  if (!response.ok) throw new Error(`请求 ${url} 失败：${response.status}`)
-  return response.json()
-}
-
-async function loadAppConfig() {
-  appConfig.value = await loadJson(getAppConfigUrl())
+  return http.request({ url, method })
 }
 
 async function loadMenuData() {
-  const menuConfig = appConfig.value.menu
-  const data = await loadJson(menuConfig.data, menuConfig.method)
+  const menuConfig = appConfig.value.menu || {}
+  const data = await loadJson(menuConfig.data, menuConfig.method || 'GET')
 
   defaultTab.value = data.defaultTab || null
   menuTree.value = Array.isArray(data.menuTree) ? data.menuTree : []
@@ -57,17 +51,42 @@ async function loadMenuData() {
 }
 
 async function loadUserInfo() {
-  const userConfig = appConfig.value.user
+  const userConfig = appConfig.value.user || {}
   userInfo.value = userConfig.fallback || {}
 
   if (!userConfig.api) return
 
   try {
-    const data = await loadJson(userConfig.api, userConfig.method)
+    const data = await loadJson(userConfig.api, userConfig.method || 'GET')
     userInfo.value = data && typeof data === 'object' && data.data ? data.data : data
   } catch (error) {
     console.warn('[user] 加载用户信息失败：', error)
   }
+}
+
+function getLoginUrl() {
+  const loginUrl = appConfig.value.routes?.login || './login.html'
+  return httpRuntime.resolveAppUrl(loginUrl)
+}
+
+function redirectToLogin() {
+  window.location.replace(getLoginUrl())
+}
+
+function handleUnauthorized() {
+  clearToken()
+  clearTabSession()
+  redirectToLogin()
+}
+
+async function handleLogout() {
+  await http.logout()
+  clearTabSession()
+  redirectToLogin()
+}
+
+function handleRefresh() {
+  if (tabFrame.value) tabFrame.value.refreshActive(activeId.value)
 }
 
 function syncFrames() {
@@ -86,33 +105,33 @@ function onThemeReady(event) {
   syncFrames()
 }
 
-function handleLogout() {
-  clearToken()
-  clearTabSession()
-  const loginUrl = appConfig.value.routes?.login
-  if (loginUrl) window.location.replace(loginUrl)
-}
-
-function handleRefresh() {
-  if (tabFrame.value) tabFrame.value.refreshActive(activeId.value)
-}
-
 onMounted(async () => {
   try {
-    await loadAppConfig()
+    await http.init()
+    appConfig.value = http.getConfig() || {}
+    httpRuntime.onUnauthorized(handleUnauthorized)
   } catch (error) {
     console.error('[app] 加载全局配置失败：', error)
     menuReady.value = true
     return
   }
 
-  if (!authed.value) {
-    const loginUrl = appConfig.value.routes?.login
-    if (loginUrl) window.location.replace(loginUrl)
+  const api = appConfig.value.api || {}
+  if (api.authMode !== 'cookie' && !authed.value) {
+    redirectToLogin()
     return
   }
 
   try {
+    const session = await http.validateSession()
+    authed.value = Boolean(session)
+    if (!authed.value) {
+      clearToken()
+      clearTabSession()
+      redirectToLogin()
+      return
+    }
+
     await Promise.all([loadMenuData(), loadUserInfo()])
   } catch (error) {
     console.error('[app] 初始化应用数据失败：', error)

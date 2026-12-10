@@ -20,6 +20,9 @@
 - `mytsa.config.json` 的加载路径由 `public/app.config.js` 指定，构建后仍可直接修改
 - 站点信息、Logo、菜单地址、用户接口和路由统一由 `public/api/mytsa.config.json` 配置
 - 菜单树与用户下拉菜单分别来自 `public/api/menu.data.json`、`public/api/user.json`
+- 使用 axios 作为统一请求层，支持上传下载进度和请求/响应拦截器链
+- Vue 端使用 npm axios，静态 iframe 页使用同版本 UMD axios，共用 `window.MYTSA_HTTP`
+- iframe 页面统一鉴权守卫，支持登录校验、页面权限和 403 跳转
 - 配置 GitHub Actions，推送 `main` 自动构建并发布到 GitHub Pages
 
 ## 技术栈
@@ -27,6 +30,7 @@
 - Vue 3
 - Vite 6
 - layui 2
+- axios
 - vite-plugin-static-copy
 
 ## 目录结构
@@ -36,19 +40,25 @@
 ├── index.html                      # 后台主框架 Vue 入口
 ├── login.html                      # 登录页 Vue 入口
 ├── public/
-│   ├── app.config.js               # mytsa.config.json 加载路径配置
+│   ├── app.config.js               # 配置文件路径与应用根路径
 │   ├── api/
 │   │   ├── mytsa.config.json       # 运行时总配置
 │   │   ├── menu.data.json          # 菜单树与默认标签页
-│   │   └── user.json               # 用户信息与用户下拉菜单
+│   │   └── user.json               # 用户信息、下拉菜单与权限
+│   ├── runtime/
+│   │   ├── http.js                 # axios 运行时封装
+│   │   └── auth-guard.js           # iframe 页面鉴权守卫
 │   └── iframe/
 │       ├── layui.html              # 完整 layui 示例页
 │       ├── home.html               # 空白 iframe 示例页
+│       ├── 403.html                # 无权限页面
 │       └── iframe-theme.css        # 合并后的 iframe 静态主题样式
 ├── src/
 │   ├── components/                 # 顶栏、侧栏、标签页、主题抽屉
 │   ├── composables/                # 主题与标签页状态
-│   ├── shared/                     # 主题、配置地址、Tab 会话、鉴权
+│   ├── shared/                     # 主题、请求、配置地址、Tab 会话、鉴权
+│   │   ├── http.js                 # Vue 端 axios 请求模块
+│   │   └── app.config.js           # 配置文件地址解析
 │   ├── styles/                     # 变量、布局、主题样式
 │   ├── views/Login.vue             # 登录页
 │   ├── login.js                    # 登录页入口
@@ -64,9 +74,12 @@ dist/index.html
 dist/login.html
 dist/app.config.js
 dist/api/*.json
+dist/runtime/http.js
+dist/runtime/auth-guard.js
 dist/iframe/*.html
 dist/iframe/iframe-theme.css
 dist/static/layui/...
+dist/static/axios/...
 dist/assets/...
 ```
 
@@ -88,7 +101,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` 会清理并重新生成 `dist/`。Vite 会提示 `static/layui` 下的静态资源未参与打包，这是预期行为：layui 资源由 `vite-plugin-static-copy` 复制到 `dist/static/layui/`。
+`npm run build` 会清理并重新生成 `dist/`。Vite 会提示 `static/layui`、`static/axios` 下的静态资源未参与打包，这是预期行为：这些资源由 `vite-plugin-static-copy` 复制到 `dist/static/`。
 
 ## 运行时配置
 
@@ -96,11 +109,12 @@ npm run preview
 
 ```js
 window.MYTSA_CONFIG = {
-  configUrl: './api/mytsa.config.json'
+  configUrl: './api/mytsa.config.json',
+  rootUrl: 'http://localhost:5173/'
 }
 ```
 
-`index.html` 和 `login.html` 会在业务脚本前加载该文件，`src/shared/app.config.js` 在运行时读取 `window.MYTSA_CONFIG.configUrl`，缺省值为 `./api/mytsa.config.json`。
+`rootUrl` 由脚本自身路径自动计算，用于 iframe 页面正确解析应用根路径下的地址。`index.html`、`login.html` 和 iframe 页面都会在业务脚本前加载该文件。
 
 构建后可直接修改 `dist/app.config.js` 来切换配置文件路径，无需重新打包。若需要永久改变默认路径，请同步修改 `public/app.config.js`，避免下次构建被覆盖。
 
@@ -112,6 +126,8 @@ window.MYTSA_CONFIG = {
 - `user.api` / `user.method`：用户信息地址与请求方法
 - `user.fallback`：用户接口失败时的默认用户信息和下拉菜单
 - `routes.login` / `routes.index`：退出登录与登录成功后的跳转地址
+- `api`：请求基础配置、认证模式、Token 配置、登录/用户信息/退出接口
+- `iframeAuth`：iframe 鉴权开关、403 页面、登录回跳参数名和隐藏样式类
 
 用户下拉菜单由 `user.menus` 驱动，支持的操作包括：
 
@@ -120,10 +136,46 @@ window.MYTSA_CONFIG = {
 - `open-theme`：打开主题抽屉
 - `logout`：退出登录
 
+## HTTP 请求与鉴权
+
+项目使用 axios 作为统一请求层：
+
+- `public/runtime/http.js` 暴露全局 `window.MYTSA_HTTP`，负责读取配置、创建 axios 实例、注册拦截器、Token 管理和鉴权判断
+- Vue 端通过 `src/shared/http.js` 引入 npm axios，并调用 `MYTSA_HTTP.createInstance(axios)` 生成项目请求模块
+- iframe 页面通过 `../static/axios/axios.min.js` 引入同版本 UMD axios，再加载 `runtime/http.js`
+- 两端共享 `mytsa.config.json` 中的 `api` 配置，避免接口地址和认证方式分散
+
+常用能力：
+
+```js
+await http.init()
+await http.get(url, params)
+await http.post(url, data)
+await http.login(username, password)
+await http.validateSession()
+await http.upload(url, formData, { onProgress })
+await http.download(url, params, { filename, onProgress })
+```
+
+请求拦截器负责 baseURL、超时、Token 注入和公共请求头；响应拦截器负责解包、业务错误归一化、401/403 处理和 `mytsa:unauthorized` 事件。
+
+### iframe 鉴权
+
+`public/runtime/auth-guard.js` 会在 iframe 页面启动时：
+
+1. 初始化 HTTP 组件并读取配置
+2. 检查登录态，未登录则跳转登录页并带上 `redirect`
+3. 调用 `api.profile` 校验会话；未配置接口时按演示模式放行
+4. 检查 `body[data-permission]` 与用户权限
+5. 无权限时跳转 `public/iframe/403.html`
+6. 通过后移除 `auth-pending`，显示页面
+
+演示模式下登录接口为空，继续使用 `admin / 123456` 模拟登录；模拟登录后 iframe 守卫按演示模式放行。
+
 ## 主题机制
 
 - 主题配置保存在 `localStorage` 的 `mytsa-theme`
-- 登录态保存在 `localStorage` 的 `mytsa-token`
+- 登录态默认保存在 `localStorage` 的 `mytsa-token`，可通过 `api.tokenKey` 修改；如果使用 `authMode: 'cookie'`，则改用 HttpOnly Cookie
 - `src/shared/theme.js` 负责生成 `--admin-*` CSS 变量，并写入 `html.style`
 - `src/styles/variables.css` 提供 CSS 变量默认值
 - `src/styles/theme.css` 提供主框架及 layui 组件的暗色样式

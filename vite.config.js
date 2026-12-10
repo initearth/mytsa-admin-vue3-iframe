@@ -12,6 +12,10 @@ export default defineConfig({
         {
           src: 'node_modules/layui/dist/*',
           dest: 'static/layui'
+        },
+        {
+          src: 'node_modules/axios/dist/axios.min.js',
+          dest: 'static/axios'
         }
       ]
     })

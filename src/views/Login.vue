@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { getAppConfigUrl } from '../shared/app.config'
+import http, { httpRuntime } from '../shared/http'
 import { useTheme } from '../composables/useTheme'
 import { mockLogin, setToken } from '../shared/auth'
 
@@ -34,30 +34,44 @@ function fillDemo() {
   alertText.value = ''
 }
 
+function getSafeRedirect() {
+  const value = new URLSearchParams(window.location.search).get('redirect')
+  if (!value) return ''
+  try {
+    const url = new URL(value, window.location.href)
+    if (url.origin === window.location.origin) return url.href
+  } catch (error) {}
+  return ''
+}
+
 async function handleSubmit() {
   if (submitting.value) return
   alertText.value = ''
 
   try {
-    const { token } = await mockLogin(username.value.trim(), password.value)
+    const loginConfig = http.getConfig()?.api?.login || {}
+    if (loginConfig.url) {
+      await http.login(username.value.trim(), password.value.trim())
+    } else {
+      const { token } = await mockLogin(username.value.trim(), password.value.trim())
+      setToken(token)
+    }
+
     submitting.value = true
-    setToken(token)
     layerApi.value?.msg('登录成功', { icon: 1, time: 600 }, () => {
-      const indexUrl = appConfig.value.routes?.index
-      if (indexUrl) window.location.href = indexUrl
+      const indexUrl = httpRuntime.resolveAppUrl(appConfig.value.routes?.index || './index.html')
+      window.location.href = getSafeRedirect() || indexUrl
     })
   } catch (error) {
-    alertText.value = '账号或密码错误，演示账号：admin / 123456'
-    layerApi.value?.msg('账号或密码错误', { icon: 2 })
+    alertText.value = error?.message || '账号或密码错误，演示账号：admin / 123456'
+    layerApi.value?.msg(alertText.value, { icon: 2 })
   }
 }
 
 onMounted(async () => {
   try {
-    const response = await fetch(getAppConfigUrl())
-    if (response.ok) {
-      appConfig.value = await response.json()
-    }
+    await http.init()
+    appConfig.value = http.getConfig() || {}
   } catch (error) {
     console.warn('[login] 加载全局配置失败：', error)
   }

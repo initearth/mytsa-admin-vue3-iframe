@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>layui 示例 - MyTSA Admin</title>
+    <script src="../app.config.js"></script>
+    <script src="../static/axios/axios.min.js"></script>
+    <script src="../runtime/http.js"></script>
+    <script src="../runtime/auth-guard.js"></script>
     <script>
       ;(function () {
         function normalize(hex) {
@@ -849,7 +853,7 @@
       }
     </style>
   </head>
-  <body class="iframe-container">
+  <body class="iframe-container auth-pending">
     <div class="watermark">
       <section class="layui-card" data-view="home">
         <div class="layui-card-header">数据概览</div>

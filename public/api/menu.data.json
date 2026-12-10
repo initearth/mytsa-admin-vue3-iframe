@@ -16,6 +16,7 @@
           "title": "首页",
           "icon": "layui-icon layui-icon-home",
           "url": "./iframe/layui.html?view=home",
+          "permission": "workspace:home:view",
           "closable": false
         },
         {
@@ -23,6 +24,7 @@
           "title": "表格示例",
           "icon": "layui-icon layui-icon-table",
           "url": "./iframe/layui.html?view=table",
+          "permission": "workspace:table:view",
           "closable": true
         }
       ]
@@ -37,12 +39,15 @@
           "title": "主题联动",
           "icon": "layui-icon layui-icon-theme",
           "url": "./iframe/layui.html?view=home",
+          "permission": "components:theme:view",
           "closable": true
-        },{
+        },
+        {
           "id": "layui-demo",
           "title": "主题联动",
           "icon": "layui-icon layui-icon-theme",
           "url": "./iframe/home.html",
+          "permission": "components:demo:view",
           "closable": true
         }
       ]

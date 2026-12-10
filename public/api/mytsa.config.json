@@ -29,5 +29,40 @@
   "routes": {
     "login": "./login.html",
     "index": "./index.html"
+  },
+  "api": {
+    "baseURL": "",
+    "timeout": 15000,
+    "authMode": "bearer",
+    "tokenKey": "mytsa-token",
+    "tokenHeader": "Authorization",
+    "tokenPrefix": "Bearer ",
+    "withCredentials": false,
+    "dataField": "",
+    "successCodes": [0, 200, "0", "200"],
+    "unauthorizedStatuses": [401, 403],
+    "login": {
+      "url": "",
+      "method": "POST",
+      "usernameField": "username",
+      "passwordField": "password",
+      "tokenPath": "data.token",
+      "userPath": "data.user"
+    },
+    "profile": {
+      "url": "",
+      "method": "GET",
+      "permissionsPath": "data.permissions"
+    },
+    "logout": {
+      "url": "",
+      "method": "POST"
+    }
+  },
+  "iframeAuth": {
+    "enabled": true,
+    "forbiddenUrl": "./iframe/403.html",
+    "redirectParam": "redirect",
+    "hiddenClass": "auth-pending"
   }
 }
