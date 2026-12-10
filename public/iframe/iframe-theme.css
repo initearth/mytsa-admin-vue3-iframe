@@ -1,0 +1,700 @@
+/* Generated from src/styles/variables.css + src/styles/theme.css. Keep in sync. */
+:root {
+  --admin-primary: #16b8aa;
+  --admin-primary-hover: #35c4b8;
+  --admin-primary-active: #13a396;
+  --admin-primary-soft: #e8f8f6;
+  --admin-body-bg: #f5f7fa;
+  --admin-panel-bg: #ffffff;
+  --admin-header-bg: #ffffff;
+  --admin-side-bg: #1f2329;
+  --admin-text: #303133;
+  --admin-muted: #909399;
+  --admin-border: #e5e7eb;
+  --admin-side-text: #e5e7eb;
+  --admin-side-active-bg: #244a48;
+  --admin-table-hover: #f5f7fa;
+  --admin-input-bg: #ffffff;
+  --admin-cover-bg: rgba(0, 0, 0, 0.35);
+  --admin-tab-bg: #ffffff;
+  --admin-tab-text: #5f5f5f;
+  --admin-tab-active-text: #16b8aa;
+  --admin-tab-hover-bg: #f5f7fa;
+  --admin-tab-indicator: #16b8aa;
+  --admin-tab-close-color: #909399;
+}
+
+html[data-admin-theme='1'] body {
+  background: var(--admin-body-bg);
+  color: var(--admin-text);
+}
+
+html[data-admin-theme='1'] .layui-card,
+html[data-admin-theme='1'] .layui-panel {
+  background: var(--admin-panel-bg);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+  border-radius: 4px;
+}
+
+html[data-admin-theme='1'] .layui-btn:not(.layui-btn-primary):not(.layui-btn-disabled) {
+  background-color: var(--admin-primary);
+}
+
+html[data-admin-theme='1'] .layui-btn:not(.layui-btn-primary):not(.layui-btn-disabled):hover {
+  background-color: var(--admin-primary-hover);
+}
+
+html[data-admin-theme='1'] .layui-btn-primary {
+  color: var(--admin-primary);
+  border-color: var(--admin-primary);
+  background-color: transparent;
+}
+
+.layui-btn.layui-btn-mysta:not(.layui-btn-disabled) {
+  border-color: var(--admin-primary) !important;
+  background-color: var(--admin-primary) !important;
+  color: #fff !important;
+}
+
+.layui-btn.layui-btn-mysta:not(.layui-btn-disabled):hover {
+  border-color: var(--admin-primary-hover) !important;
+  background-color: var(--admin-primary-hover) !important;
+  color: #fff !important;
+}
+
+.layui-btn.layui-btn-mysta:not(.layui-btn-disabled):active {
+  border-color: var(--admin-primary-active) !important;
+  background-color: var(--admin-primary-active) !important;
+  color: #fff !important;
+}
+
+html[data-admin-theme='1'] .layui-nav .layui-this,
+html[data-admin-theme='1'] .layui-tab-brief > .layui-tab-title .layui-this {
+  color: var(--admin-primary);
+}
+
+html[data-admin-theme='1'] .layui-tab-brief > .layui-tab-title .layui-this::after {
+  border-bottom-color: var(--admin-primary);
+}
+
+html[data-admin-theme='1'] .layui-input,
+html[data-admin-theme='1'] .layui-select,
+html[data-admin-theme='1'] .layui-textarea {
+  background-color: var(--admin-input-bg);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+html[data-admin-theme='1'] .layui-form-checkbox,
+html[data-admin-theme='1'] .layui-form-radio {
+  color: var(--admin-text);
+}
+
+html[data-admin-theme='1'] .layui-table {
+  color: var(--admin-text);
+}
+
+html[data-admin-theme='1'] .layui-table tbody tr:hover {
+  background: var(--admin-table-hover);
+}
+
+html[data-theme='dark'] body {
+  background-color: var(--admin-body-bg);
+  color: var(--admin-text);
+  color-scheme: dark;
+}
+
+html[data-theme='dark'] a,
+html[data-theme='dark'] .layui-text a:not(.layui-btn) {
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] a:hover {
+  color: var(--admin-primary-hover);
+}
+
+html[data-theme='dark'] .layui-layout-admin .layui-footer,
+html[data-theme='dark'] .layui-layout-admin .layui-logo {
+  background-color: var(--admin-header-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-elem-quote {
+  background: var(--admin-primary-soft);
+  color: var(--admin-text);
+  border-left-color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-progress {
+  background-color: var(--admin-table-hover);
+}
+
+html[data-theme='dark'] .layui-progress-bar {
+  background-color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-progress-text,
+html[data-theme='dark'] .layui-progress-big .layui-progress-text {
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-colla-title {
+  color: var(--admin-text);
+  background-color: var(--admin-panel-bg);
+}
+
+html[data-theme='dark'] .layui-colla-content {
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-card,
+html[data-theme='dark'] .layui-panel,
+html[data-theme='dark'] .layui-panel-window {
+  background-color: var(--admin-panel-bg);
+  color: var(--admin-text);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme='dark'] .layui-card-header,
+html[data-theme='dark'] .layui-colla-content,
+html[data-theme='dark'] .layui-collapse,
+html[data-theme='dark'] .layui-elem-field,
+html[data-theme='dark'] .layui-form-pane .layui-form-item[pane],
+html[data-theme='dark'] .layui-form-pane .layui-form-label,
+html[data-theme='dark'] .layui-input,
+html[data-theme='dark'] .layui-input-split,
+html[data-theme='dark'] .layui-select,
+html[data-theme='dark'] .layui-tab-card,
+html[data-theme='dark'] .layui-textarea {
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-border,
+html[data-theme='dark'] .layui-badge-rim {
+  color: var(--admin-text);
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-bg-gray {
+  background-color: var(--admin-table-hover) !important;
+  color: var(--admin-text) !important;
+}
+
+html[data-theme='dark'] .layui-text,
+html[data-theme='dark'] .layui-word-aux {
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-btn-primary,
+html[data-theme='dark'] .layui-btn-disabled {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-muted);
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-btn-primary:hover {
+  border-color: var(--admin-primary);
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-btn-group .layui-btn {
+  border-left-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-input,
+html[data-theme='dark'] .layui-select,
+html[data-theme='dark'] .layui-textarea {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-input:hover,
+html[data-theme='dark'] .layui-textarea:hover {
+  border-color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-input:focus,
+html[data-theme='dark'] .layui-textarea:focus {
+  border-color: var(--admin-primary);
+  background-color: var(--admin-panel-bg);
+}
+
+html[data-theme='dark'] .layui-input.layui-disabled,
+html[data-theme='dark'] .layui-input[disabled],
+html[data-theme='dark'] .layui-select[disabled],
+html[data-theme='dark'] .layui-textarea[disabled] {
+  background-color: var(--admin-table-hover);
+  color: var(--admin-muted);
+  border-color: var(--admin-border);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .layui-form-select dl {
+  border-color: var(--admin-border);
+  background-color: var(--admin-input-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme='dark'] .layui-form-select dl dd:hover,
+html[data-theme='dark'] .layui-form-select dl dd.layui-this {
+  background-color: var(--admin-table-hover);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-form-switch {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-form-checkbox {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-form-checkbox > div {
+  background-color: var(--admin-table-hover);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-form-checkbox:hover > div {
+  background-color: var(--admin-input-bg);
+}
+
+html[data-theme='dark'] .layui-form-checkbox > i {
+  background-color: var(--admin-panel-bg);
+  border-color: var(--admin-border);
+  color: transparent;
+}
+
+html[data-theme='dark'] .layui-form-checkbox:hover > i {
+  border-color: var(--admin-primary);
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-form-checked,
+html[data-theme='dark'] .layui-form-checked:hover {
+  border-color: var(--admin-primary-active);
+}
+
+html[data-theme='dark'] .layui-form-checked > div,
+html[data-theme='dark'] .layui-form-checked:hover > div {
+  background-color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-form-checked > i,
+html[data-theme='dark'] .layui-form-checked:hover > i {
+  color: var(--admin-primary-hover);
+}
+
+html[data-theme='dark'] .layui-form-checkbox.layui-checkbox-disabled > div {
+  background-color: var(--admin-table-hover) !important;
+}
+
+html[data-theme='dark'] .layui-form-checkbox[lay-skin='primary'] {
+  background-color: transparent;
+  border-color: transparent !important;
+}
+
+html[data-theme='dark'] .layui-form-checkbox[lay-skin='primary'] > div {
+  background-color: transparent;
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-form-checkbox[lay-skin='primary'] > i {
+  background-color: var(--admin-input-bg);
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-form-checkbox[lay-skin='primary']:hover > i {
+  border-color: var(--admin-primary-hover);
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-form-checked[lay-skin='primary'] > i {
+  background-color: var(--admin-primary);
+  color: #fff;
+  border-color: var(--admin-primary-active) !important;
+}
+
+html[data-theme='dark'] .layui-checkbox-disabled[lay-skin='primary'] > div {
+  background-color: transparent !important;
+  color: var(--admin-muted) !important;
+}
+
+html[data-theme='dark'] .layui-form-checked.layui-checkbox-disabled[lay-skin='primary'] > i {
+  background-color: var(--admin-table-hover) !important;
+  border-color: var(--admin-border) !important;
+}
+
+html[data-theme='dark'] .layui-checkbox-disabled > div {
+  background-color: var(--admin-table-hover) !important;
+  color: var(--admin-muted) !important;
+}
+
+html[data-theme='dark'] .layui-checkbox-disabled > i {
+  border-color: var(--admin-border) !important;
+}
+
+html[data-theme='dark'] .layui-form-radio > i,
+html[data-theme='dark'] .layui-form-radio:hover > *,
+html[data-theme='dark'] .layui-form-radioed,
+html[data-theme='dark'] .layui-form-radioed > i {
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-form-onswitch {
+  background-color: var(--admin-primary);
+  border-color: var(--admin-primary-active);
+}
+
+html[data-theme='dark'] .layui-form-onswitch > i {
+  background-color: #fff;
+}
+
+html[data-theme='dark'] .layui-laypage a,
+html[data-theme='dark'] .layui-laypage button,
+html[data-theme='dark'] .layui-laypage input,
+html[data-theme='dark'] .layui-laypage select,
+html[data-theme='dark'] .layui-laypage span {
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-laypage a,
+html[data-theme='dark'] .layui-laypage span {
+  background-color: var(--admin-panel-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-laypage button,
+html[data-theme='dark'] .layui-laypage input {
+  background-color: var(--admin-panel-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-laypage select {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-laypage .layui-laypage-skip {
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-laypage .layui-laypage-btn {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-laypage .layui-laypage-btn:hover {
+  border-color: var(--admin-primary);
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-laypage .layui-laypage-btn:active {
+  background-color: var(--admin-primary);
+  color: #fff;
+}
+
+html[data-theme='dark'] .layui-laypage a:hover {
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-laypage .layui-laypage-curr em {
+  color: #fff;
+}
+
+html[data-theme='dark'] .layui-laypage .layui-laypage-curr .layui-laypage-em {
+  background-color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-table,
+html[data-theme='dark'] .layui-table-mend,
+html[data-theme='dark'] .layui-table-page,
+html[data-theme='dark'] .layui-table-tool,
+html[data-theme='dark'] .layui-table-view,
+html[data-theme='dark'] .layui-table-tips-main {
+  background-color: var(--admin-panel-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-table thead th {
+  background-color: var(--admin-table-hover);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-table,
+html[data-theme='dark'] .layui-table td,
+html[data-theme='dark'] .layui-table th,
+html[data-theme='dark'] .layui-table-col-set,
+html[data-theme='dark'] .layui-table-fixed-r,
+html[data-theme='dark'] .layui-table-grid-down,
+html[data-theme='dark'] .layui-table-header,
+html[data-theme='dark'] .layui-table-mend,
+html[data-theme='dark'] .layui-table-page,
+html[data-theme='dark'] .layui-table-tips-main,
+html[data-theme='dark'] .layui-table-tool,
+html[data-theme='dark'] .layui-table-total,
+html[data-theme='dark'] .layui-table-view,
+html[data-theme='dark'] .layui-table[lay-skin='line'],
+html[data-theme='dark'] .layui-table[lay-skin='row'] {
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-table-click,
+html[data-theme='dark'] .layui-table-hover,
+html[data-theme='dark'] .layui-table[lay-even] tbody tr:nth-child(even) {
+  background-color: var(--admin-table-hover);
+}
+
+html[data-theme='dark'] .layui-table-checked {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-table-tool-panel {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-table-tool-panel li:hover {
+  background-color: var(--admin-table-hover);
+}
+
+html[data-theme='dark'] .layui-upload-choose {
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-upload-drag {
+  background-color: var(--admin-input-bg);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-upload-drag .layui-icon {
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-menu {
+  background-color: var(--admin-panel-bg);
+}
+
+html[data-theme='dark'] .layui-menu li,
+html[data-theme='dark'] .layui-menu-body-title a {
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-menu li:hover {
+  background-color: var(--admin-table-hover);
+}
+
+html[data-theme='dark'] .layui-menu-item-checked,
+html[data-theme='dark'] .layui-menu-item-checked2 {
+  background-color: var(--admin-table-hover) !important;
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-dropdown,
+html[data-theme='dark'] .layui-dropdown .layui-panel,
+html[data-theme='dark'] .layui-dropdown.layui-panel {
+  background-color: var(--admin-panel-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme='dark'] .layui-nav-child {
+  border-color: var(--admin-border);
+  background-color: var(--admin-panel-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme='dark'] .layui-nav .layui-nav-child a,
+html[data-theme='dark'] .layui-nav-child dd.layui-this {
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-nav .layui-nav-child a:hover {
+  background-color: var(--admin-table-hover);
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-nav-bar {
+  background-color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-breadcrumb a {
+  color: var(--admin-muted) !important;
+}
+
+html[data-theme='dark'] .layui-breadcrumb a:hover {
+  color: var(--admin-primary) !important;
+}
+
+html[data-theme='dark'] .layui-breadcrumb a cite,
+html[data-theme='dark'] .layui-breadcrumb span[lay-separator] {
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-tab .layui-tab-title::after {
+  border-bottom-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-tab:not(.admin-tab) .layui-tab-title .layui-this {
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-tab:not(.admin-tab) .layui-tab-title li .layui-tab-close {
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-tab:not(.admin-tab) .layui-tab-title li .layui-tab-close:hover {
+  background-color: #ff5722;
+  color: #fff;
+}
+
+html[data-theme='dark'] .layui-tab-card {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme='dark'] .layui-tab-card > .layui-tab-title {
+  background-color: var(--admin-panel-bg);
+}
+
+html[data-theme='dark'] .layui-timeline-axis {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-timeline-item:before {
+  background-color: var(--admin-table-hover);
+}
+
+html[data-theme='dark'] .layui-badge,
+html[data-theme='dark'] .layui-badge-dot,
+html[data-theme='dark'] .layui-badge-rim {
+  background-color: #ff5722;
+  color: #fff;
+}
+
+html[data-theme='dark'] .layui-badge-rim {
+  background-color: var(--admin-panel-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-code {
+  border-color: var(--admin-border);
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-slider {
+  background-color: var(--admin-input-bg);
+}
+
+html[data-theme='dark'] .layui-slider-step {
+  background-color: var(--admin-table-hover);
+}
+
+html[data-theme='dark'] .layui-slider-wrap-btn {
+  background-color: var(--admin-panel-bg);
+}
+
+html[data-theme='dark'] .layui-tree-entry:hover {
+  background-color: var(--admin-input-bg);
+}
+
+html[data-theme='dark'] .layui-tree-txt {
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-tree-iconClick {
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-layer {
+  background-color: var(--admin-panel-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-layer-border {
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-layer-msg,
+html[data-theme='dark'] .layui-layer-hui {
+  border-color: var(--admin-border);
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-layer-msg .layui-layer-content,
+html[data-theme='dark'] .layui-layer-hui .layui-layer-content,
+html[data-theme='dark'] .layui-layer-dialog .layui-layer-content {
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-layer-hui .layui-layer-close {
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-layer-title {
+  background-color: var(--admin-panel-bg);
+  border-bottom-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-layer-setwin span {
+  color: var(--admin-muted);
+}
+
+html[data-theme='dark'] .layui-layer-btn {
+  background-color: var(--admin-panel-bg);
+  border-top-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-layer-btn a {
+  border-color: var(--admin-border);
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-layer-btn a:hover {
+  border-color: var(--admin-primary);
+  color: var(--admin-primary);
+}
+
+html[data-theme='dark'] .layui-layer-btn .layui-layer-btn0,
+html[data-theme='dark'] .layui-layer-btn .layui-layer-btn0:hover {
+  border-color: var(--admin-primary);
+  background-color: var(--admin-primary);
+  color: #fff;
+}
+
+html[data-theme='dark'] .layui-layer-prompt .layui-layer-input {
+  background-color: var(--admin-input-bg);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+
+/* iframe base styles */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--admin-body-bg);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body.iframe-container {
+  min-height: 100vh;
+  color: var(--admin-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}

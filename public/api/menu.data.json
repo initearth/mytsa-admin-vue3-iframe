@@ -38,6 +38,12 @@
           "icon": "layui-icon layui-icon-theme",
           "url": "./iframe/layui.html?view=home",
           "closable": true
+        },{
+          "id": "layui-demo",
+          "title": "主题联动",
+          "icon": "layui-icon layui-icon-theme",
+          "url": "./iframe/home.html",
+          "closable": true
         }
       ]
     }
