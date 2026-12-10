@@ -1,0 +1,81 @@
+html[data-admin-theme='1'] body {
+  background: var(--admin-body-bg);
+  color: var(--admin-text);
+}
+
+html[data-admin-theme='1'] .layui-card,
+html[data-admin-theme='1'] .layui-panel {
+  background: var(--admin-panel-bg);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+  border-radius: var(--admin-radius);
+}
+
+html[data-admin-theme='1'] .layui-btn:not(.layui-btn-primary):not(.layui-btn-disabled) {
+  background-color: var(--admin-primary);
+}
+
+html[data-admin-theme='1'] .layui-btn:not(.layui-btn-primary):not(.layui-btn-disabled):hover {
+  background-color: var(--admin-primary-hover);
+}
+
+html[data-admin-theme='1'] .layui-btn-primary {
+  color: var(--admin-primary);
+  border-color: var(--admin-primary);
+  background-color: transparent;
+}
+
+html[data-admin-theme='1'] .layui-nav .layui-this,
+html[data-admin-theme='1'] .layui-tab-brief > .layui-tab-title .layui-this {
+  color: var(--admin-primary);
+}
+
+html[data-admin-theme='1'] .layui-tab-brief > .layui-tab-title .layui-this::after {
+  border-bottom-color: var(--admin-primary);
+}
+
+html[data-admin-theme='1'] .layui-input,
+html[data-admin-theme='1'] .layui-select,
+html[data-admin-theme='1'] .layui-textarea {
+  background-color: var(--admin-input-bg);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+html[data-admin-theme='1'] .layui-form-checkbox,
+html[data-admin-theme='1'] .layui-form-radio {
+  color: var(--admin-text);
+}
+
+html[data-admin-theme='1'] .layui-table {
+  color: var(--admin-text);
+}
+
+html[data-admin-theme='1'] .layui-table tbody tr:hover {
+  background: var(--admin-table-hover);
+}
+
+html[data-compact='1'] .admin-tab .layui-tab-title {
+  height: 36px !important;
+  line-height: 36px !important;
+}
+
+html[data-theme='dark'] .layui-table thead th,
+html[data-theme='dark'] .layui-table-page,
+html[data-theme='dark'] .layui-laypage a,
+html[data-theme='dark'] .layui-laypage span {
+  background: var(--admin-panel-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='dark'] .layui-btn-primary {
+  background: var(--admin-input-bg);
+  color: var(--admin-text);
+  border-color: var(--admin-border);
+}
+
+html[data-theme='dark'] .layui-elem-quote {
+  background: var(--admin-primary-soft);
+  color: var(--admin-text);
+  border-left-color: var(--admin-primary);
+}

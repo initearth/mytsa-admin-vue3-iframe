@@ -1,0 +1,19 @@
+:root {
+  --admin-primary: #16b8aa;
+  --admin-primary-hover: #35c4b8;
+  --admin-primary-active: #13a396;
+  --admin-primary-soft: #e8f8f6;
+  --admin-radius: 4px;
+  --admin-body-bg: #f5f7fa;
+  --admin-panel-bg: #ffffff;
+  --admin-header-bg: #ffffff;
+  --admin-side-bg: #1f2329;
+  --admin-text: #303133;
+  --admin-muted: #909399;
+  --admin-border: #e5e7eb;
+  --admin-side-text: #e5e7eb;
+  --admin-side-active-bg: #244a48;
+  --admin-table-hover: #f5f7fa;
+  --admin-input-bg: #ffffff;
+  --admin-cover-bg: rgba(0, 0, 0, 0.35);
+}

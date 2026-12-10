@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>layui 示例 - MyTSA Admin</title>
+    <script>
+      ;(function () {
+        function normalize(hex) {
+          var value = String(hex || '').trim()
+          if (/^#?[0-9a-f]{3}$/i.test(value)) {
+            value = value.replace('#', '')
+            return '#' + value.split('').map(function (c) { return c + c }).join('')
+          }
+          return /^#[0-9a-f]{6}$/i.test(value) ? value : '#16b8aa'
+        }
+
+        function toRgb(hex) {
+          var value = normalize(hex).slice(1)
+          return [
+            parseInt(value.slice(0, 2), 16),
+            parseInt(value.slice(2, 4), 16),
+            parseInt(value.slice(4, 6), 16)
+          ]
+        }
+
+        function mix(a, b, weight) {
+          var rgbA = toRgb(a)
+          var rgbB = toRgb(b)
+          return '#' + rgbA.map(function (v, i) {
+            return Math.round(v * (1 - weight) + rgbB[i] * weight).toString(16).padStart(2, '0')
+          }).join('')
+        }
+
+        function varsOf(theme) {
+          var primary = normalize(theme.primary)
+          var dark = theme.mode === 'dark'
+          return {
+            '--admin-primary': primary,
+            '--admin-primary-hover': mix(primary, '#ffffff', 0.12),
+            '--admin-primary-active': mix(primary, '#000000', 0.12),
+            '--admin-body-bg': dark ? '#141519' : '#f5f7fa',
+            '--admin-panel-bg': dark ? '#1d1f24' : '#ffffff',
+            '--admin-text': dark ? '#e5e7eb' : '#303133',
+            '--admin-muted': dark ? '#9ca3af' : '#909399',
+            '--admin-border': dark ? '#33363d' : '#e5e7eb',
+            '--admin-table-hover': dark ? '#262a31' : '#f5f7fa'
+          }
+        }
+
+        function applyVars(theme, vars) {
+          var root = document.documentElement
+          var mode = theme && theme.mode === 'dark' ? 'dark' : 'light'
+          var resolved = vars || varsOf(theme || {})
+
+          root.dataset.theme = mode
+          root.dataset.adminTheme = '1'
+          root.classList.toggle('dark', mode === 'dark')
+          root.classList.toggle('light', mode === 'light')
+
+          Object.keys(resolved).forEach(function (key) {
+            root.style.setProperty(key, resolved[key])
+          })
+        }
+
+        window.__adminApplyTheme = function (theme, vars) {
+          applyVars(theme, vars)
+        }
+
+        var theme = { mode: 'light', primary: '#16b8aa' }
+        try {
+          var saved = JSON.parse(localStorage.getItem('mytsa-theme') || 'null')
+          if (saved && typeof saved === 'object') {
+            theme.mode = saved.mode === 'dark' ? 'dark' : 'light'
+            if (saved.primary) theme.primary = saved.primary
+          }
+        } catch (e) {}
+
+        applyVars(theme)
+
+        window.addEventListener('message', function (event) {
+          if (event.origin !== window.location.origin) return
+          if (event.source !== window.parent) return
+
+          var data = event.data || {}
+          if (data.type === 'mytsa-theme') {
+            applyVars(data.theme || {}, data.vars)
+          }
+        })
+
+        document.addEventListener('DOMContentLoaded', function () {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              { type: 'mytsa-theme-ready' },
+              window.location.origin
+            )
+          }
+        })
+      })()
+    </script>
+    <link rel="stylesheet" href="../vendor/layui/css/layui.css" />
+    <style>
+      :root {
+        --admin-primary: #16b8aa;
+        --admin-body-bg: #f5f7fa;
+        --admin-panel-bg: #ffffff;
+        --admin-text: #303133;
+        --admin-muted: #909399;
+        --admin-border: #e5e7eb;
+        --admin-table-hover: #f5f7fa;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body.iframe-container {
+        padding: 10px;
+        background: var(--admin-body-bg);
+        color: var(--admin-text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+
+      .watermark {
+        min-height: calc(100vh - 20px);
+      }
+
+      .layui-card {
+        margin-bottom: 12px;
+        border: 1px solid var(--admin-border);
+        background: var(--admin-panel-bg);
+        color: var(--admin-text);
+        border-radius: 8px;
+      }
+
+      .layui-card-header {
+        border-bottom-color: var(--admin-border);
+        color: var(--admin-text);
+      }
+
+      .layui-card-body {
+        color: var(--admin-text);
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat-card {
+        padding: 18px;
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        background: var(--admin-panel-bg);
+      }
+
+      .stat-label {
+        color: var(--admin-muted);
+        font-size: 13px;
+      }
+
+      .stat-value {
+        margin-top: 8px;
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .stat-trend {
+        margin-top: 6px;
+        color: var(--admin-primary);
+        font-size: 12px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .layui-table {
+        color: var(--admin-text);
+      }
+
+      .layui-table thead th,
+      .layui-table-body,
+      .layui-table-page {
+        background: var(--admin-panel-bg);
+        color: var(--admin-text);
+      }
+
+      .layui-table tbody tr:hover {
+        background: var(--admin-table-hover);
+      }
+
+      .layui-input,
+      .layui-select {
+        background: var(--admin-panel-bg);
+        color: var(--admin-text);
+        border-color: var(--admin-border);
+      }
+
+      [data-theme='dark'] .layui-table thead th {
+        background: #252830;
+      }
+
+      [data-theme='dark'] .layui-btn-primary {
+        background: #252830;
+        color: var(--admin-text);
+        border-color: var(--admin-border);
+      }
+
+      @media (max-width: 992px) {
+        .stat-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        body.iframe-container {
+          padding: 6px;
+        }
+
+        .stat-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="iframe-container">
+    <div class="watermark">
+      <section class="layui-card" data-view="home">
+        <div class="layui-card-header">数据概览</div>
+        <div class="layui-card-body">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">今日访问</div>
+              <div class="stat-value">12,860</div>
+              <div class="stat-trend">+12.6%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">新增用户</div>
+              <div class="stat-value">328</div>
+              <div class="stat-trend">+8.2%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">订单数量</div>
+              <div class="stat-value">1,024</div>
+              <div class="stat-trend">+5.4%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">系统状态</div>
+              <div class="stat-value">正常</div>
+              <div class="stat-trend">运行稳定</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layui-card" data-view="table">
+        <div class="layui-card-header">layui 表格示例</div>
+        <div class="layui-card-body">
+          <div class="toolbar">
+            <button class="layui-btn layui-btn-sm" id="btn-add">
+              <i class="layui-icon layui-icon-add-1"></i> 新增
+            </button>
+            <button class="layui-btn layui-btn-primary layui-btn-sm" id="btn-refresh">
+              <i class="layui-icon layui-icon-refresh"></i> 刷新
+            </button>
+            <span style="color: var(--admin-muted); font-size: 12px;">主题由父页面注入并联动</span>
+          </div>
+          <table id="demo-table" lay-filter="demo-table"></table>
+        </div>
+      </section>
+    </div>
+
+    <script src="../vendor/layui/layui.js"></script>
+    <script>
+      ;(function () {
+        var view = new URLSearchParams(window.location.search).get('view') || 'home'
+        if (view !== 'home' && view !== 'table') view = 'table'
+
+        document.querySelectorAll('[data-view]').forEach(function (el) {
+          el.hidden = el.dataset.view !== view
+        })
+
+        layui.use(['table', 'layer'], function () {
+          var table = layui.table
+          var layer = layui.layer
+
+          table.render({
+            elem: '#demo-table',
+            height: 'full-130',
+            page: true,
+            limit: 8,
+            limits: [8, 16, 30],
+            cols: [[
+              { type: 'checkbox' },
+              { field: 'id', title: 'ID', width: 90, sort: true },
+              { field: 'username', title: '账号', minWidth: 130 },
+              { field: 'realname', title: '姓名', minWidth: 120 },
+              { field: 'city', title: '城市', minWidth: 120 },
+              { field: 'status', title: '状态', width: 110, templet: function (d) {
+                return d.status === 1
+                  ? '<span style="color:var(--admin-primary)">正常</span>'
+                  : '<span style="color:#f56c6c">停用</span>'
+              } },
+              { field: 'date', title: '创建时间', minWidth: 170 }
+            ]],
+            data: [
+              { id: 1, username: 'admin', realname: '管理员', city: '深圳', status: 1, date: '2026-12-01 10:22' },
+              { id: 2, username: 'lisi', realname: '李四', city: '杭州', status: 1, date: '2026-12-02 09:18' },
+              { id: 3, username: 'wangwu', realname: '王五', city: '成都', status: 0, date: '2026-12-03 14:35' },
+              { id: 4, username: 'zhaoliu', realname: '赵六', city: '北京', status: 1, date: '2026-12-04 16:02' },
+              { id: 5, username: 'sunqi', realname: '孙七', city: '上海', status: 1, date: '2026-12-05 11:47' },
+              { id: 6, username: 'zhouba', realname: '周八', city: '武汉', status: 0, date: '2026-12-06 13:29' },
+              { id: 7, username: 'wujiu', realname: '吴九', city: '南京', status: 1, date: '2026-12-07 08:56' },
+              { id: 8, username: 'zhengshi', realname: '郑十', city: '广州', status: 1, date: '2026-12-08 17:11' }
+            ]
+          })
+
+          document.getElementById('btn-add').onclick = function () {
+            layer.msg('这里是新增按钮示例', { icon: 1 })
+          }
+
+          document.getElementById('btn-refresh').onclick = function () {
+            table.reload('demo-table')
+            layer.msg('表格已刷新', { icon: 1, time: 800 })
+          }
+        })
+      })()
+    </script>
+  </body>
+</html>
