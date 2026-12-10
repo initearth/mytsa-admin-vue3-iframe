@@ -63,7 +63,7 @@ dist/login.html
 dist/api/*.json
 dist/iframe/*.html
 dist/iframe/iframe-theme.css
-dist/vendor/layui/...
+dist/static/layui/...
 dist/assets/...
 ```
 
@@ -85,7 +85,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` 会清理并重新生成 `dist/`。Vite 会提示 `vendor/layui` 下的静态资源未参与打包，这是预期行为：layui 资源由 `vite-plugin-static-copy` 复制到 `dist/vendor/layui/`。
+`npm run build` 会清理并重新生成 `dist/`。Vite 会提示 `static/layui` 下的静态资源未参与打包，这是预期行为：layui 资源由 `vite-plugin-static-copy` 复制到 `dist/static/layui/`。
 
 ## 运行时配置
 

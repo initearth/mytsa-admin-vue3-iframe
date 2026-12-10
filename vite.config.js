@@ -11,7 +11,7 @@ export default defineConfig({
       targets: [
         {
           src: 'node_modules/layui/dist/*',
-          dest: 'vendor/layui'
+          dest: 'static/layui'
         }
       ]
     })
