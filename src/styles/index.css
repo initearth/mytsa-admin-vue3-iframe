@@ -447,6 +447,15 @@ body {
   height: 8px;
 }
 
+.admin-tab .admin-tab-hit-shield {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  width: 190px;
+  height: 8px;
+}
+
 .admin-tab.layui-tab-card .layui-tab-title {
   height: 40px !important;
   line-height: 40px !important;

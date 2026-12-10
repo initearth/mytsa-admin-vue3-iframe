@@ -25,6 +25,24 @@ html[data-admin-theme='1'] .layui-btn-primary {
   background-color: transparent;
 }
 
+.layui-btn.layui-btn-mysta:not(.layui-btn-disabled) {
+  border-color: var(--admin-primary) !important;
+  background-color: var(--admin-primary) !important;
+  color: #fff !important;
+}
+
+.layui-btn.layui-btn-mysta:not(.layui-btn-disabled):hover {
+  border-color: var(--admin-primary-hover) !important;
+  background-color: var(--admin-primary-hover) !important;
+  color: #fff !important;
+}
+
+.layui-btn.layui-btn-mysta:not(.layui-btn-disabled):active {
+  border-color: var(--admin-primary-active) !important;
+  background-color: var(--admin-primary-active) !important;
+  color: #fff !important;
+}
+
 html[data-admin-theme='1'] .layui-nav .layui-this,
 html[data-admin-theme='1'] .layui-tab-brief > .layui-tab-title .layui-this {
   color: var(--admin-primary);

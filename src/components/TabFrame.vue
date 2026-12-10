@@ -162,52 +162,33 @@ defineExpose({
 <template>
   <div class="layui-tab layui-tab-card admin-tab" :class="{ 'no-tabs': !showTabs }" lay-filter="content">
     <template v-if="showTabs">
-      <div class="admin-tabs-control admin-tabs-prev" title="向左滚动" @click="scrollTabs(-1)">
+      <div class="admin-tabs-control admin-tabs-prev" title="向左滚动" @click="scrollTabs(-1)"
+        @mouseenter="closeContextMenu">
         <i class="layui-icon layui-icon-left"></i>
       </div>
 
       <ul ref="titleRef" class="layui-tab-title">
-        <li
-          v-for="tab in tabs"
-          :key="tab.id"
-          :class="{ 'layui-this': tab.id === activeId }"
-          @click="emit('activate', tab.id)"
-          @contextmenu.prevent="openTabContextMenu($event, tab.id)"
-        >
+        <li v-for="tab in tabs" :key="tab.id" :class="{ 'layui-this': tab.id === activeId }"
+          @click="emit('activate', tab.id)" @contextmenu.prevent="openTabContextMenu($event, tab.id)">
           {{ tab.title }}
-          <i
-            v-if="tab.closable !== false"
-            class="layui-icon layui-icon-close layui-tab-close tab-close"
-            title="关闭当前"
-            @click.stop="emit('close', tab.id)"
-          ></i>
+          <i v-if="tab.closable !== false" class="layui-icon layui-icon-close layui-tab-close tab-close" title="关闭当前"
+            @click.stop="emit('close', tab.id)"></i>
         </li>
       </ul>
 
-      <div class="admin-tabs-control admin-tabs-next" title="向右滚动" @click="scrollTabs(1)">
+      <div class="admin-tabs-control admin-tabs-next" title="向右滚动" @click="scrollTabs(1)"
+        @mouseenter="closeContextMenu">
         <i class="layui-icon layui-icon-right"></i>
       </div>
 
-      <div
-        ref="contextRef"
-        class="admin-tabs-control admin-tabs-down"
-        :class="{ 'is-open': contextMenuVisible }"
-        title="标签操作"
-        :aria-expanded="contextMenuVisible ? 'true' : 'false'"
-        @mouseenter="openContextMenu"
-        @mouseleave="scheduleContextClose"
-        @click.stop="openContextMenu"
-      >
-        <i class="layui-icon layui-icon-triangle-d"></i>
+      <div ref="contextRef" class="admin-tabs-control admin-tabs-down" :class="{ 'is-open': contextMenuVisible }"
+        title="标签操作" :aria-expanded="contextMenuVisible ? 'true' : 'false'" @mouseenter="openContextMenu"
+        @mouseleave="scheduleContextClose" @click.stop="openContextMenu">
         <ul class="layui-nav layadmin-tabs-select">
           <li class="layui-nav-item">
-            <a href="javascript:;"></a>
-            <dl
-              class="layui-nav-child"
-              :class="{ 'is-open': contextMenuVisible }"
-              @mouseenter="openContextMenu"
-              @mouseleave="scheduleContextClose"
-            >
+            <a href="javascript:;"><i class="layui-icon layui-icon-triangle-d"></i></a>
+            <dl class="layui-nav-child" :class="{ 'is-open': contextMenuVisible }" @mouseenter="openContextMenu"
+              @mouseleave="scheduleContextClose">
               <dd><a href="javascript:;" @click.stop.prevent="runContextAction('close')">关闭当前标签页</a></dd>
               <dd><a href="javascript:;" @click.stop.prevent="runContextAction('close-others')">关闭其它标签页</a></dd>
               <dd><a href="javascript:;" @click.stop.prevent="runContextAction('close-right')">关闭右侧标签页</a></dd>
@@ -217,12 +198,10 @@ defineExpose({
         </ul>
       </div>
 
-      <ul
-        v-if="tabContextVisible"
-        class="layui-nav layadmin-tabs-select tab-context-menu"
-        :style="{ left: `${tabContextPosition.x}px`, top: `${tabContextPosition.y}px` }"
-        @contextmenu.prevent.stop
-      >
+      <div class="admin-tab-hit-shield" aria-hidden="true"></div>
+
+      <ul v-if="tabContextVisible" class="layui-nav layadmin-tabs-select tab-context-menu"
+        :style="{ left: `${tabContextPosition.x}px`, top: `${tabContextPosition.y}px` }" @contextmenu.prevent.stop>
         <li class="layui-nav-item">
           <dl class="layui-nav-child is-open">
             <dd>
@@ -244,19 +223,9 @@ defineExpose({
 
     <Teleport v-if="teleportTarget" :to="teleportTarget">
       <div class="layui-tab-content admin-tab-content">
-        <div
-          v-for="tab in tabs"
-          :key="tab.id"
-          class="layui-tab-item"
-          :class="{ 'layui-show': tab.id === activeId }"
-        >
-          <iframe
-            :ref="(element) => setFrameRef(tab.id, element)"
-            class="admin-frame"
-            :data-frameid="tab.id"
-            :src="tab.loaded ? tab.url : undefined"
-            @load="onFrameLoad(tab, $event)"
-          ></iframe>
+        <div v-for="tab in tabs" :key="tab.id" class="layui-tab-item" :class="{ 'layui-show': tab.id === activeId }">
+          <iframe :ref="(element) => setFrameRef(tab.id, element)" class="admin-frame" :data-frameid="tab.id"
+            :src="tab.loaded ? tab.url : undefined" @load="onFrameLoad(tab, $event)"></iframe>
         </div>
       </div>
     </Teleport>

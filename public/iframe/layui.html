@@ -214,6 +214,24 @@
         margin-bottom: 12px;
       }
 
+      .layui-btn.layui-btn-mysta:not(.layui-btn-disabled) {
+        border-color: var(--admin-primary) !important;
+        background-color: var(--admin-primary) !important;
+        color: #fff !important;
+      }
+
+      .layui-btn.layui-btn-mysta:not(.layui-btn-disabled):hover {
+        border-color: var(--admin-primary-hover) !important;
+        background-color: var(--admin-primary-hover) !important;
+        color: #fff !important;
+      }
+
+      .layui-btn.layui-btn-mysta:not(.layui-btn-disabled):active {
+        border-color: var(--admin-primary-active) !important;
+        background-color: var(--admin-primary-active) !important;
+        color: #fff !important;
+      }
+
       .layui-table {
         color: var(--admin-text);
       }
@@ -865,7 +883,7 @@
         <div class="layui-card-header">layui 表格示例</div>
         <div class="layui-card-body">
           <div class="toolbar">
-            <button class="layui-btn layui-btn-sm" id="btn-add">
+            <button class="layui-btn layui-btn-sm layui-btn-mysta" id="btn-add">
               <i class="layui-icon layui-icon-add-1"></i> 新增
             </button>
             <button class="layui-btn layui-btn-primary layui-btn-sm" id="btn-refresh">

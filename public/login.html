@@ -233,6 +233,7 @@
         height: 46px;
         line-height: 46px;
         padding-left: 48px;
+        border: 0 !important;
         border-radius: 10px;
         background: transparent;
         color: var(--admin-text);
@@ -247,16 +248,28 @@
 
       .layui-input-wrap:focus-within {
         border-color: var(--admin-primary);
-        box-shadow: 0 0 0 3px var(--admin-primary-soft);
+        box-shadow: 0 0 0 1px var(--admin-primary-soft);
       }
 
       .layui-input-wrap .layui-input-prefix + .layui-input {
         padding-left: 48px;
       }
 
-      .layui-input-wrap .layui-input-prefix {
-        left: 12px;
+      .layui-input-wrap .layui-input-prefix,
+      .layui-input-wrap .layui-input-suffix {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        line-height: 1;
         color: var(--admin-muted);
+      }
+
+      .layui-input-wrap .layui-input-prefix .layui-icon,
+      .layui-input-wrap .layui-input-suffix .layui-icon {
+        color: var(--admin-muted);
+        font-size: 16px;
+        line-height: 16px;
       }
 
       .layui-form-checkbox {
@@ -278,6 +291,24 @@
 
       .login-submit:hover {
         background: var(--admin-primary-hover);
+      }
+
+      .layui-btn.layui-btn-mysta:not(.layui-btn-disabled) {
+        border-color: var(--admin-primary) !important;
+        background-color: var(--admin-primary) !important;
+        color: #fff !important;
+      }
+
+      .layui-btn.layui-btn-mysta:not(.layui-btn-disabled):hover {
+        border-color: var(--admin-primary-hover) !important;
+        background-color: var(--admin-primary-hover) !important;
+        color: #fff !important;
+      }
+
+      .layui-btn.layui-btn-mysta:not(.layui-btn-disabled):active {
+        border-color: var(--admin-primary-active) !important;
+        background-color: var(--admin-primary-active) !important;
+        color: #fff !important;
       }
 
       .login-tip {
@@ -452,7 +483,7 @@
 
               <div class="login-alert" id="login-alert"></div>
 
-              <button class="layui-btn layui-btn-fluid login-submit" lay-submit lay-filter="login-submit">
+              <button class="layui-btn layui-btn-fluid login-submit layui-btn-mysta" lay-submit lay-filter="login-submit">
                 登录
               </button>
             </form>
