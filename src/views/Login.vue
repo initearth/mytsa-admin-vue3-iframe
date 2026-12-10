@@ -1,5 +1,6 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { APP_CONFIG_URL } from '../shared/app.config'
 import { useTheme } from '../composables/useTheme'
 import { mockLogin, setToken } from '../shared/auth'
 
@@ -8,12 +9,15 @@ const password = ref('')
 const alertText = ref('')
 const submitting = ref(false)
 const layerApi = ref(null)
-const brandTitle = ref('MyTSA Admin')
-const brandLogo = ref({})
+const appConfig = ref({})
+const brandTitle = computed(() => appConfig.value.site?.title || '')
+const brandLogo = computed(() => appConfig.value.logo || {})
 
 const { theme } = useTheme()
 
-document.title = '登录 - MyTSA Admin'
+watch(brandTitle, (title) => {
+  if (title) document.title = `登录 - ${title}`
+})
 
 watch(
   () => theme.primary,
@@ -39,7 +43,8 @@ async function handleSubmit() {
     submitting.value = true
     setToken(token)
     layerApi.value?.msg('登录成功', { icon: 1, time: 600 }, () => {
-      window.location.href = './index.html'
+      const indexUrl = appConfig.value.routes?.index
+      if (indexUrl) window.location.href = indexUrl
     })
   } catch (error) {
     alertText.value = '账号或密码错误，演示账号：admin / 123456'
@@ -49,12 +54,9 @@ async function handleSubmit() {
 
 onMounted(async () => {
   try {
-    const response = await fetch('./api/mytsa.config.json')
+    const response = await fetch(APP_CONFIG_URL)
     if (response.ok) {
-      const config = await response.json()
-      brandTitle.value = config.site?.title || config.logo?.title || 'MyTSA Admin'
-      brandLogo.value = config.logo || {}
-      document.title = `登录 - ${brandTitle.value}`
+      appConfig.value = await response.json()
     }
   } catch (error) {
     console.warn('[login] 加载全局配置失败：', error)

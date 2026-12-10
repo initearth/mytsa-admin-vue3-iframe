@@ -9,11 +9,25 @@
     "image": ""
   },
   "menu": {
-    "data": "./data/menu.data.json",
+    "data": "./api/menu.data.json",
     "method": "GET"
   },
   "user": {
     "api": "./api/user.json",
-    "method": "GET"
+    "method": "GET",
+    "fallback": {
+      "avatar": "管",
+      "avatarImage": "",
+      "name": "管理员",
+      "role": "超级管理员",
+      "menus": [
+        { "title": "主题设置", "action": "open-theme" },
+        { "title": "退出登录", "action": "logout" }
+      ]
+    }
+  },
+  "routes": {
+    "login": "./login.html",
+    "index": "./index.html"
   }
 }

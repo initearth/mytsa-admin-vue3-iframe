@@ -1,5 +1,7 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   collapsed: {
     type: Boolean,
     default: false
@@ -10,7 +12,16 @@ defineProps({
   }
 })
 
-defineEmits(['toggle', 'refresh', 'open-theme', 'logout'])
+const emit = defineEmits(['toggle', 'refresh', 'open-theme', 'logout'])
+
+const menus = computed(() => (Array.isArray(props.user.menus) ? props.user.menus : []))
+
+function handleMenuAction(item) {
+  if (!item || !item.action) return
+  if (['toggle', 'refresh', 'open-theme', 'logout'].includes(item.action)) {
+    emit(item.action)
+  }
+}
 </script>
 
 <template>
@@ -41,8 +52,9 @@ defineEmits(['toggle', 'refresh', 'open-theme', 'logout'])
           </span>
         </a>
         <dl class="layui-nav-child">
-          <dd><a href="javascript:;" @click.prevent="$emit('open-theme')">主题设置</a></dd>
-          <dd><a href="javascript:;" @click.prevent="$emit('logout')">退出登录</a></dd>
+          <dd v-for="item in menus" :key="item.action || item.title">
+            <a href="javascript:;" @click.prevent="handleMenuAction(item)">{{ item.title }}</a>
+          </dd>
         </dl>
       </li>
       <li class="layui-nav-item">

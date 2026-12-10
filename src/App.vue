@@ -4,6 +4,7 @@ import AdminHeader from './components/AdminHeader.vue'
 import AdminSide from './components/AdminSide.vue'
 import TabFrame from './components/TabFrame.vue'
 import ThemeDrawer from './components/ThemeDrawer.vue'
+import { APP_CONFIG_URL } from './shared/app.config'
 import { clearToken, getToken } from './shared/auth'
 import { clearTabSession } from './shared/tab.session'
 import { syncThemeToIframes } from './shared/theme'
@@ -19,9 +20,9 @@ const menuTree = ref([])
 const defaultTab = ref(null)
 const menuReady = ref(false)
 const appConfig = ref({})
-const userInfo = ref(null)
+const userInfo = ref({})
 
-const siteTitle = computed(() => appConfig.value?.site?.title || 'MyTSA Admin')
+const siteTitle = computed(() => appConfig.value.site?.title || '')
 
 const { theme } = useTheme()
 const {
@@ -43,12 +44,12 @@ async function loadJson(url, method = 'GET') {
 }
 
 async function loadAppConfig() {
-  appConfig.value = await loadJson('./api/mytsa.config.json')
+  appConfig.value = await loadJson(APP_CONFIG_URL)
 }
 
 async function loadMenuData() {
-  const menuConfig = appConfig.value.menu || {}
-  const data = await loadJson(menuConfig.data || './data/menu.data.json', menuConfig.method)
+  const menuConfig = appConfig.value.menu
+  const data = await loadJson(menuConfig.data, menuConfig.method)
 
   defaultTab.value = data.defaultTab || null
   menuTree.value = Array.isArray(data.menuTree) ? data.menuTree : []
@@ -56,7 +57,9 @@ async function loadMenuData() {
 }
 
 async function loadUserInfo() {
-  const userConfig = appConfig.value.user || {}
+  const userConfig = appConfig.value.user
+  userInfo.value = userConfig.fallback || {}
+
   if (!userConfig.api) return
 
   try {
@@ -86,7 +89,8 @@ function onThemeReady(event) {
 function handleLogout() {
   clearToken()
   clearTabSession()
-  window.location.replace('./login.html')
+  const loginUrl = appConfig.value.routes?.login
+  if (loginUrl) window.location.replace(loginUrl)
 }
 
 function handleRefresh() {
@@ -94,16 +98,24 @@ function handleRefresh() {
 }
 
 onMounted(async () => {
+  try {
+    await loadAppConfig()
+  } catch (error) {
+    console.error('[app] 加载全局配置失败：', error)
+    menuReady.value = true
+    return
+  }
+
   if (!authed.value) {
-    window.location.replace('./login.html')
+    const loginUrl = appConfig.value.routes?.login
+    if (loginUrl) window.location.replace(loginUrl)
     return
   }
 
   try {
-    await loadAppConfig()
     await Promise.all([loadMenuData(), loadUserInfo()])
   } catch (error) {
-    console.error('[app] 初始化配置失败：', error)
+    console.error('[app] 初始化应用数据失败：', error)
     menuReady.value = true
   }
 
@@ -131,8 +143,8 @@ watch(
   { deep: true }
 )
 
-watch(activeTab, (tab) => {
-  document.title = tab ? `${tab.title} - ${siteTitle.value}` : siteTitle.value
+watch([activeTab, siteTitle], ([tab, title]) => {
+  document.title = tab ? `${tab.title} - ${title}` : title
 }, { immediate: true })
 </script>
 
@@ -152,7 +164,7 @@ watch(activeTab, (tab) => {
     />
 
     <AdminSide
-      :logo="appConfig.logo || {}"
+      :logo="appConfig.logo"
       :menu-tree="menuTree"
       :active-tab-id="activeId"
       :collapsed="collapsed"

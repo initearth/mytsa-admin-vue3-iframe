@@ -2,5 +2,15 @@
   "avatar": "管",
   "avatarImage": "",
   "name": "管理员",
-  "role": "超级管理员"
+  "role": "超级管理员",
+  "menus": [
+    {
+      "title": "主题设置",
+      "action": "open-theme"
+    },
+    {
+      "title": "退出登录",
+      "action": "logout"
+    }
+  ]
 }
