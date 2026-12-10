@@ -1,0 +1,19 @@
+{
+  "site": {
+    "scope": "default",
+    "title": "MyTSA Admin"
+  },
+  "logo": {
+    "title": "MyTSA Admin",
+    "icon": "layui-icon layui-icon-console",
+    "image": ""
+  },
+  "menu": {
+    "data": "./data/menu.data.json",
+    "method": "GET"
+  },
+  "user": {
+    "api": "./api/user.json",
+    "method": "GET"
+  }
+}

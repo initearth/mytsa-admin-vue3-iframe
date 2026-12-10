@@ -8,6 +8,8 @@ const password = ref('')
 const alertText = ref('')
 const submitting = ref(false)
 const layerApi = ref(null)
+const brandTitle = ref('MyTSA Admin')
+const brandLogo = ref({})
 
 const { theme } = useTheme()
 
@@ -45,7 +47,19 @@ async function handleSubmit() {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
+  try {
+    const response = await fetch('./api/mytsa.config.json')
+    if (response.ok) {
+      const config = await response.json()
+      brandTitle.value = config.site?.title || config.logo?.title || 'MyTSA Admin'
+      brandLogo.value = config.logo || {}
+      document.title = `登录 - ${brandTitle.value}`
+    }
+  } catch (error) {
+    console.warn('[login] 加载全局配置失败：', error)
+  }
+
   const layui = window.layui
   if (!layui || !layui.use) return
 
@@ -62,9 +76,15 @@ onMounted(() => {
       <div class="login-intro layui-col-sm6 layui-hide-xs">
         <div class="brand">
           <div class="brand-mark">
-            <i class="layui-icon layui-icon-console"></i>
+            <img
+              v-if="brandLogo.image"
+              class="brand-logo-image"
+              :src="brandLogo.image"
+              :alt="brandTitle"
+            />
+            <i v-else :class="brandLogo.icon || 'layui-icon layui-icon-console'"></i>
           </div>
-          <span>MyTSA Admin</span>
+          <span>{{ brandTitle }}</span>
         </div>
         <div class="intro-copy">
           <h1>简洁可靠的<br />后台管理模板</h1>
@@ -243,6 +263,12 @@ body {
   font-size: 24px;
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.brand-logo-image {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .intro-copy {

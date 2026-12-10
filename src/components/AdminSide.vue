@@ -2,6 +2,10 @@
 import { onBeforeUnmount, ref } from 'vue'
 
 defineProps({
+  logo: {
+    type: Object,
+    default: () => ({})
+  },
   menuTree: {
     type: Array,
     default: () => []
@@ -48,9 +52,15 @@ onBeforeUnmount(() => clearTimeout(closeTimer))
 <template>
   <div class="layui-side layui-bg-black layui-side-menu">
     <div class="layui-side-scroll">
-      <div class="layui-logo" title="MyTSA Admin">
-        <i class="layui-icon layui-icon-console"></i>
-        <span class="side-title">MyTSA Admin</span>
+      <div class="layui-logo" :title="logo.title || 'MyTSA Admin'">
+        <img
+          v-if="logo.image"
+          class="side-logo-image"
+          :src="logo.image"
+          :alt="logo.title || 'Logo'"
+        />
+        <i v-else :class="logo.icon || 'layui-icon layui-icon-console'"></i>
+        <span class="side-title">{{ logo.title || 'MyTSA Admin' }}</span>
       </div>
 
       <ul class="layui-nav layui-nav-tree admin-side-nav" lay-filter="admin-menu">

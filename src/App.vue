@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AdminHeader from './components/AdminHeader.vue'
 import AdminSide from './components/AdminSide.vue'
 import TabFrame from './components/TabFrame.vue'
@@ -18,6 +18,10 @@ const bodyRef = ref(null)
 const menuTree = ref([])
 const defaultTab = ref(null)
 const menuReady = ref(false)
+const appConfig = ref({})
+const userInfo = ref(null)
+
+const siteTitle = computed(() => appConfig.value?.site?.title || 'MyTSA Admin')
 
 const { theme } = useTheme()
 const {
@@ -32,14 +36,35 @@ const {
   closeAllTabs
 } = useTabs(defaultTab)
 
-async function loadMenuData() {
-  const response = await fetch('./data/menu.data.json')
-  if (!response.ok) throw new Error(`加载菜单数据失败：${response.status}`)
+async function loadJson(url, method = 'GET') {
+  const response = await fetch(url, { method })
+  if (!response.ok) throw new Error(`请求 ${url} 失败：${response.status}`)
+  return response.json()
+}
 
-  const data = await response.json()
+async function loadAppConfig() {
+  appConfig.value = await loadJson('./api/mytsa.config.json')
+}
+
+async function loadMenuData() {
+  const menuConfig = appConfig.value.menu || {}
+  const data = await loadJson(menuConfig.data || './data/menu.data.json', menuConfig.method)
+
   defaultTab.value = data.defaultTab || null
   menuTree.value = Array.isArray(data.menuTree) ? data.menuTree : []
   menuReady.value = true
+}
+
+async function loadUserInfo() {
+  const userConfig = appConfig.value.user || {}
+  if (!userConfig.api) return
+
+  try {
+    const data = await loadJson(userConfig.api, userConfig.method)
+    userInfo.value = data && typeof data === 'object' && data.data ? data.data : data
+  } catch (error) {
+    console.warn('[user] 加载用户信息失败：', error)
+  }
 }
 
 function syncFrames() {
@@ -75,9 +100,10 @@ onMounted(async () => {
   }
 
   try {
-    await loadMenuData()
+    await loadAppConfig()
+    await Promise.all([loadMenuData(), loadUserInfo()])
   } catch (error) {
-    console.error('[menu] 加载菜单数据失败：', error)
+    console.error('[app] 初始化配置失败：', error)
     menuReady.value = true
   }
 
@@ -106,7 +132,7 @@ watch(
 )
 
 watch(activeTab, (tab) => {
-  document.title = tab ? `${tab.title} - MyTSA Admin` : 'MyTSA Admin'
+  document.title = tab ? `${tab.title} - ${siteTitle.value}` : siteTitle.value
 }, { immediate: true })
 </script>
 
@@ -118,6 +144,7 @@ watch(activeTab, (tab) => {
   >
     <AdminHeader
       :collapsed="collapsed"
+      :user="userInfo || {}"
       @toggle="collapsed = !collapsed"
       @refresh="handleRefresh"
       @open-theme="themeDrawerVisible = true"
@@ -125,6 +152,7 @@ watch(activeTab, (tab) => {
     />
 
     <AdminSide
+      :logo="appConfig.logo || {}"
       :menu-tree="menuTree"
       :active-tab-id="activeId"
       :collapsed="collapsed"
